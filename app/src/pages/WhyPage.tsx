@@ -132,7 +132,7 @@ export default function WhyPage() {
         </div>
 
         <div style={{ textAlign: 'center', padding: '0 24px 80px' }}>
-          <Link to="/contact" className="btn-gold">Start Your Mount</Link>
+          <Link to="/contact" className="btn-dark">Start Your Mount</Link>
         </div>
       </section>
     </>

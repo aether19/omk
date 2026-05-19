@@ -45,7 +45,7 @@ export default function MapPage() {
                 </div>
               ))}
 
-              <Link to="/contact" className="btn-gold" style={{ textAlign: 'center', marginTop: '8px' }}>
+              <Link to="/contact" className="btn-dark" style={{ textAlign: 'center', marginTop: '8px' }}>
                 Book an Appointment
               </Link>
             </div>

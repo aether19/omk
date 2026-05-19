@@ -22,7 +22,7 @@ export default function ServicesPage() {
         <p style={{ fontFamily: 'var(--font-body)', color: 'var(--color-text-muted)', marginBottom: '24px', fontSize: '1rem' }}>
           Ready to get started? Contact us for an exact quote on your mount.
         </p>
-        <Link to="/contact" className="btn-gold">Get a Free Quote</Link>
+        <Link to="/contact" className="btn-dark">Get a Free Quote</Link>
       </section>
     </>
   )

@@ -183,7 +183,7 @@ export default function HomePage() {
                 </p>
               </div>
               <div style={{ marginTop: '32px' }}>
-                <Link to="/about" className="btn-copper">Our Story</Link>
+                <Link to="/about" className="btn-dark">Our Story</Link>
               </div>
             </div>
           </div>
@@ -273,7 +273,7 @@ export default function HomePage() {
               </ul>
 
               <div style={{ marginTop: '40px' }}>
-                <Link to="/contact" className="btn-copper">Get a Free Quote</Link>
+                <Link to="/contact" className="btn-dark">Get a Free Quote</Link>
               </div>
             </div>
           </div>

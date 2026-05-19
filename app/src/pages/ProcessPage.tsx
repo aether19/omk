@@ -20,7 +20,7 @@ export default function ProcessPage() {
         <p style={{ fontFamily: 'var(--font-body)', color: 'var(--color-text-muted)', marginBottom: '24px', fontSize: '1rem' }}>
           Questions about your specific animal? Give us a call or send a message.
         </p>
-        <Link to="/contact" className="btn-gold">Get in Touch</Link>
+        <Link to="/contact" className="btn-dark">Get in Touch</Link>
       </section>
     </>
   )

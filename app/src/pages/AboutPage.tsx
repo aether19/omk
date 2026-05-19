@@ -21,7 +21,7 @@ export default function AboutPage() {
       <TrustStripSection />
       <ReviewsSection />
       <section style={{ backgroundColor: 'var(--color-bg)', padding: '64px 24px', textAlign: 'center' }}>
-        <Link to="/contact" className="btn-gold">Start Your Mount</Link>
+        <Link to="/contact" className="btn-dark">Start Your Mount</Link>
       </section>
     </>
   )
