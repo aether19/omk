@@ -36,8 +36,8 @@ export default function HomePage() {
       <HeroSection />
 
       {/* ── FEATURED GALLERY — dark ───────────────────────────── */}
-      <section style={{ backgroundColor: 'var(--color-dark)' }}>
-        <div className="max-w-[1280px] mx-auto px-6 pt-24 md:pt-28 pb-8">
+      <section className="grain-dark" style={{ backgroundColor: 'var(--color-dark)' }}>
+        <div className="max-w-[1280px] mx-auto px-6 pt-32 md:pt-36 pb-10">
           {/* Section heading — always visible, no reveal delay */}
           <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: '36px', flexWrap: 'wrap', gap: '16px' }}>
             <div>
@@ -124,7 +124,7 @@ export default function HomePage() {
 
       {/* ── ABOUT TEASER — light ─────────────────────────────── */}
       <section style={{ backgroundColor: 'var(--color-bg)' }}>
-        <div className="max-w-[1280px] mx-auto px-6 py-20 md:py-24">
+        <div className="max-w-[1280px] mx-auto px-6 pt-14 md:pt-16 pb-28 md:pb-32">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
             {/* Image collage */}
@@ -162,8 +162,8 @@ export default function HomePage() {
       </section>
 
       {/* ── SERVICES PREVIEW — dark ──────────────────────────── */}
-      <section style={{ backgroundColor: 'var(--color-dark)' }}>
-        <div className="max-w-[1280px] mx-auto px-6 py-20 md:py-24">
+      <section className="grain-dark" style={{ backgroundColor: 'var(--color-dark)' }}>
+        <div className="max-w-[1280px] mx-auto px-6 pt-20 md:pt-24 pb-14 md:pb-16">
           <div className="flex items-end justify-between mb-10">
             <div>
               <p className="section-eyebrow-dark">WHAT WE DO</p>
@@ -207,7 +207,7 @@ export default function HomePage() {
 
       {/* ── WHY CHOOSE US — light ────────────────────────────── */}
       <section style={{ backgroundColor: 'var(--color-bg)' }}>
-        <div className="max-w-[1280px] mx-auto px-6 py-20 md:py-24">
+        <div className="max-w-[1280px] mx-auto px-6 pt-28 md:pt-32 pb-20 md:pb-24">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
             {/* Left image */}
@@ -231,7 +231,9 @@ export default function HomePage() {
               <ul className="mt-8 space-y-6">
                 {whyUs.map((item, i) => (
                   <li key={i} className="flex items-start gap-4">
-                    <span style={{ color: 'var(--color-gold)', fontFamily: 'var(--font-heading)', fontSize: '1rem', lineHeight: 1, marginTop: '4px', flexShrink: 0 }}>✓</span>
+                    <svg width="18" height="14" viewBox="0 0 18 14" fill="none" style={{ flexShrink: 0, marginTop: '6px' }}>
+                      <path d="M1.5 7.5 C3 4.5 5 9.5 6.5 8.5 C8.5 7 13.5 1.5 16.5 0.5" stroke="var(--color-gold)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
                     <div>
                       <p style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, color: 'var(--color-text)', textTransform: 'uppercase', fontSize: '0.88rem', letterSpacing: '0.04em' }}>
                         {item.title}

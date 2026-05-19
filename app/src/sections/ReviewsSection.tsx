@@ -24,8 +24,8 @@ const reviews = [
 
 export default function ReviewsSection() {
   return (
-    <section style={{ backgroundColor: 'var(--color-dark)', display: 'block', width: '100%' }}>
-      <div className="max-w-[1280px] mx-auto px-6 py-20 md:py-28">
+    <section className="grain-dark" style={{ backgroundColor: 'var(--color-dark)', display: 'block', width: '100%' }}>
+      <div className="max-w-[1280px] mx-auto px-6 pt-24 md:pt-32 pb-16 md:pb-20">
 
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-16 gap-4">

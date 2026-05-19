@@ -47,7 +47,7 @@ export default function WhyPage() {
               </div>
               <div className={i % 2 === 1 ? 'order-2 lg:order-1' : ''}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '16px' }}>
-                  <span style={{ fontFamily: 'var(--font-heading)', fontSize: '2.5rem', fontWeight: 700, color: 'var(--color-gold)', opacity: 0.35, lineHeight: 1 }}>
+                  <span style={{ fontFamily: 'var(--font-heading)', fontSize: '2.5rem', fontWeight: 700, color: 'var(--color-gold)', opacity: 0.35, lineHeight: 1, transform: 'rotate(-1.5deg)', display: 'inline-block' }}>
                     0{i + 1}
                   </span>
                   <div style={{ height: '1px', flex: 1, background: 'var(--color-border)' }} />
