@@ -4,45 +4,31 @@ const reviews = [
     author: "Tyler M.",
     location: "Salt Lake City, UT",
     mount: "Bull Elk · Shoulder Mount",
-    initials: "TM",
   },
   {
     quote: "My brown trout habitat display won first place at the Wyoming show. Laura asked about the water conditions, the light, what time of morning it was. That attention to detail shows in every inch of the finished piece.",
     author: "Mark S.",
     location: "Green River, WY",
     mount: "Brown Trout · Habitat Display — 1st Place",
-    initials: "MS",
   },
   {
     quote: "These folks hunt the same country we do. When I described the terrain and the shot, they understood the whole story. The mule deer mount tells it better than any photo I could ever take.",
     author: "Jim H.",
     location: "Vernal, UT",
     mount: "Mule Deer · Shoulder Mount",
-    initials: "JH",
   },
 ]
 
 export default function ReviewsSection() {
   return (
     <section className="grain-dark" style={{ backgroundColor: 'var(--color-dark)', display: 'block', width: '100%' }}>
-      <div className="max-w-[1280px] mx-auto px-6 pt-24 md:pt-32 pb-16 md:pb-20">
+      {/* Fix 2c: pb increased ~60% — pb-16 md:pb-20 → pb-24 md:pb-32 */}
+      <div className="max-w-[1280px] mx-auto px-6 pt-24 md:pt-32 pb-24 md:pb-32">
 
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-16 gap-4">
-          <div>
-            <p className="section-eyebrow-dark">CLIENT STORIES</p>
-            <h2 className="section-heading-dark mt-2">What Hunters Say</h2>
-          </div>
-          <div style={{ display: 'flex', gap: '4px' }}>
-            {[1,2,3,4,5].map(s => (
-              <svg key={s} width="16" height="16" viewBox="0 0 24 24" fill="var(--color-gold)">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-              </svg>
-            ))}
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', color: 'var(--color-on-dark-muted)', marginLeft: '10px', letterSpacing: '0.08em', alignSelf: 'center' }}>
-              5.0 AVERAGE
-            </span>
-          </div>
+        <div style={{ marginBottom: '52px' }}>
+          <p className="section-eyebrow-dark">CLIENT STORIES</p>
+          <h2 className="section-heading-dark mt-2">What Hunters Say</h2>
         </div>
 
         {/* Review cards */}
@@ -52,34 +38,21 @@ export default function ReviewsSection() {
               key={i}
               style={{
                 backgroundColor: 'var(--color-dark-surface)',
-                padding: '40px 32px',
+                padding: '36px 32px 36px 36px',
                 position: 'relative',
                 display: 'flex',
                 flexDirection: 'column',
+                borderLeft: '3px solid #C8941F',
               }}
             >
-              {/* Large decorative quote */}
-              <div style={{
-                fontFamily: 'Georgia, serif',
-                fontSize: '7rem',
-                lineHeight: 0.7,
-                color: 'var(--color-gold)',
-                opacity: 0.12,
-                position: 'absolute',
-                top: '24px',
-                left: '28px',
-                userSelect: 'none',
-                pointerEvents: 'none',
-              }}>"</div>
-
-              {/* Stars */}
-              <div className="flex gap-1 mb-6">
-                {[1,2,3,4,5].map(s => (
-                  <svg key={s} width="13" height="13" viewBox="0 0 24 24" fill="var(--color-gold)">
-                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                  </svg>
-                ))}
-              </div>
+              {/* Stars — plain text, small, above quote */}
+              <p style={{
+                fontFamily: 'var(--font-mono)',
+                fontSize: '0.72rem',
+                color: '#C8941F',
+                letterSpacing: '0.12em',
+                marginBottom: '16px',
+              }}>★★★★★</p>
 
               {/* Quote text */}
               <p style={{
@@ -94,34 +67,39 @@ export default function ReviewsSection() {
               </p>
 
               {/* Divider */}
-              <div style={{ height: '1px', background: 'var(--color-dark-border)', margin: '28px 0 20px' }} />
+              <div style={{ height: '1px', background: 'var(--color-dark-border)', margin: '24px 0 18px' }} />
 
-              {/* Author row */}
-              <div className="flex items-center gap-4">
-                {/* Initials avatar */}
-                <div style={{
-                  width: '42px', height: '42px',
-                  borderRadius: '50%',
-                  border: '1px solid var(--color-gold)',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  flexShrink: 0,
-                  background: 'rgba(212,146,28,0.08)',
+              {/* Author */}
+              <div>
+                <p style={{
+                  fontFamily: 'var(--font-heading)',
+                  fontWeight: 700,
+                  fontSize: '0.88rem',
+                  color: 'var(--color-on-dark)',
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.05em',
                 }}>
-                  <span style={{ fontFamily: 'var(--font-heading)', fontSize: '0.78rem', fontWeight: 700, color: 'var(--color-gold)', letterSpacing: '0.04em' }}>
-                    {review.initials}
-                  </span>
-                </div>
-                <div>
-                  <p style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, fontSize: '0.88rem', color: 'var(--color-on-dark)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                    {review.author}
-                  </p>
-                  <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.65rem', color: 'var(--color-on-dark-muted)', letterSpacing: '0.08em', marginTop: '2px' }}>
-                    {review.location}
-                  </p>
-                  <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.63rem', color: 'var(--color-gold)', letterSpacing: '0.06em', marginTop: '3px', opacity: 0.8 }}>
-                    {review.mount}
-                  </p>
-                </div>
+                  {review.author}
+                </p>
+                <p style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.65rem',
+                  color: 'var(--color-on-dark-muted)',
+                  letterSpacing: '0.08em',
+                  marginTop: '3px',
+                }}>
+                  {review.location}
+                </p>
+                <p style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.63rem',
+                  color: '#C8941F',
+                  letterSpacing: '0.06em',
+                  marginTop: '3px',
+                  opacity: 0.85,
+                }}>
+                  {review.mount}
+                </p>
               </div>
             </div>
           ))}

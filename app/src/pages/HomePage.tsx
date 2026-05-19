@@ -15,12 +15,12 @@ const galleryBottom = [
 ]
 
 const services = [
-  { name: 'Shoulder Mounts', img: 'https://wildcountry307.com/wp-content/uploads/2024/04/20240324_155144-768x1024.jpg', desc: 'Deer, elk, antelope, bighorn and more.' },
-  { name: 'Life-Size Mounts', img: 'https://wildcountry307.com/wp-content/uploads/2025/03/20250220_103007-scaled-e1741364551797-1024x669.jpg', desc: 'Full-body habitat displays, built to tell the whole story.' },
-  { name: 'Fish & Replicas', img: 'https://wildcountry307.com/wp-content/uploads/2025/08/Screenshot_20250730_000812_Gallery-e1754485585917-1024x675.jpg', desc: 'Skin-on and replica mounts. Competition quality.' },
-  { name: 'European Mounts', img: 'https://wildcountry307.com/wp-content/uploads/2024/01/Resized_20231212_161108-1-768x1024.jpeg', desc: 'Skull and antler — clean, bold, timeless.' },
-  { name: 'Habitat Displays', img: 'https://wildcountry307.com/wp-content/uploads/2025/03/20250104_174211-scaled.jpg', desc: 'Custom driftwood, rock, and natural habitat builds.' },
-  { name: 'Birds & Small Game', img: 'https://cdn.builder.io/api/v1/image/assets%2F256e4933475b4e70b4bdbc906fdb0009%2Fb4bc977737f24ebfa7b933a4cac19b6c?format=webp&width=800&height=1200', desc: 'Upland game, waterfowl, turkey, and small game mounts.' },
+  { name: 'Shoulder Mounts', img: 'https://wildcountry307.com/wp-content/uploads/2024/04/20240324_155144-768x1024.jpg', desc: 'Deer, elk, antelope, bighorn and more.', pos: 'center center' },
+  { name: 'Life-Size Mounts', img: 'https://wildcountry307.com/wp-content/uploads/2025/03/20250220_103007-scaled-e1741364551797-1024x669.jpg', desc: 'Full-body habitat displays, built to tell the whole story.', pos: 'center center' },
+  { name: 'Fish & Replicas', img: 'https://wildcountry307.com/wp-content/uploads/2025/08/Screenshot_20250730_000812_Gallery-e1754485585917-1024x675.jpg', desc: 'Skin-on and replica mounts. Competition quality.', pos: 'center center' },
+  { name: 'European Mounts', img: 'https://wildcountry307.com/wp-content/uploads/2024/01/Resized_20231212_161108-1-768x1024.jpeg', desc: 'Skull and antler — clean, bold, timeless.', pos: 'center 35%' },
+  { name: 'Habitat Displays', img: 'https://wildcountry307.com/wp-content/uploads/2025/03/20250104_174211-scaled.jpg', desc: 'Custom driftwood, rock, and natural habitat builds.', pos: 'center center' },
+  { name: 'Birds & Small Game', img: 'https://cdn.builder.io/api/v1/image/assets%2F256e4933475b4e70b4bdbc906fdb0009%2Fb4bc977737f24ebfa7b933a4cac19b6c?format=webp&width=800&height=1200', desc: 'Upland game, waterfowl, turkey, and small game mounts.', pos: 'center center' },
 ]
 
 const whyUs = [
@@ -124,7 +124,7 @@ export default function HomePage() {
 
       {/* ── ABOUT TEASER — light ─────────────────────────────── */}
       <section style={{ backgroundColor: 'var(--color-bg)' }}>
-        <div className="max-w-[1280px] mx-auto px-6 pt-14 md:pt-16 pb-28 md:pb-32">
+        <div className="max-w-[1280px] mx-auto px-6 pt-8 md:pt-10 pb-28 md:pb-32">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
             {/* Images — large + overlap bottom-left */}
@@ -161,9 +161,18 @@ export default function HomePage() {
             {/* Text */}
             <div className="order-1 lg:order-2 lg:pl-4">
               <p className="section-eyebrow">OUR STORY</p>
-              <h2 className="section-heading mt-2" style={{ lineHeight: 1.08 }}>
+              <h2 style={{
+                fontFamily: 'var(--font-hero)',
+                fontSize: 'clamp(2rem, 4vw, 3.2rem)',
+                fontWeight: 700,
+                color: 'var(--color-text)',
+                lineHeight: 1.08,
+                letterSpacing: '-0.01em',
+                textTransform: 'none',
+                marginTop: '8px',
+              }}>
                 Hunters First.<br />
-                <span style={{ color: 'var(--color-green)' }}>Taxidermists</span> Always.
+                <span style={{ color: 'var(--color-green)', fontStyle: 'italic' }}>Taxidermists</span> Always.
               </h2>
               <div className="mt-6 space-y-4" style={{ maxWidth: '500px' }}>
                 <p style={{ fontFamily: 'var(--font-body)', color: 'var(--color-text)', lineHeight: 1.75 }}>
@@ -183,13 +192,10 @@ export default function HomePage() {
 
       {/* ── SERVICES PREVIEW — dark ──────────────────────────── */}
       <section className="grain-dark" style={{ backgroundColor: 'var(--color-dark)' }}>
-        <div className="max-w-[1280px] mx-auto px-6 pt-10 md:pt-12 pb-14 md:pb-16">
-          <div className="flex items-end justify-between mb-10">
-            <div>
-              <p className="section-eyebrow-dark">WHAT WE DO</p>
-              <h2 className="section-heading-dark mt-1">Expert Craftsmanship</h2>
-            </div>
-            <Link to="/services" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', letterSpacing: '0.12em', color: 'var(--color-gold)', textDecoration: 'none', whiteSpace: 'nowrap', paddingBottom: '3px', borderBottom: '1px solid rgba(212,146,28,0.5)' }}>
+        <div className="max-w-[1280px] mx-auto px-6 pt-6 md:pt-8 pb-14 md:pb-16">
+          <div style={{ marginBottom: '40px' }}>
+            <h2 className="section-heading-dark">Expert Craftsmanship</h2>
+            <Link to="/services" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', letterSpacing: '0.16em', color: 'var(--color-gold)', textDecoration: 'none', display: 'inline-block', marginTop: '10px', paddingBottom: '2px', borderBottom: '1px solid rgba(184,134,11,0.45)' }}>
               ALL SERVICES →
             </Link>
           </div>
@@ -200,7 +206,7 @@ export default function HomePage() {
                 style={{ backgroundColor: 'var(--color-dark-surface)', aspectRatio: '4/3' }}>
                 <img src={svc.img} alt={`${svc.name} — Wild Country Taxidermy`} loading="lazy"
                   className="w-full h-full object-cover"
-                  style={{ opacity: 0.5, transition: 'transform 500ms ease, opacity 400ms ease' }}
+                  style={{ opacity: 0.5, transition: 'transform 500ms ease, opacity 400ms ease', objectPosition: svc.pos ?? 'center center' }}
                   onMouseEnter={e => { (e.currentTarget as HTMLImageElement).style.transform = 'scale(1.06)'; (e.currentTarget as HTMLImageElement).style.opacity = '0.32' }}
                   onMouseLeave={e => { (e.currentTarget as HTMLImageElement).style.transform = 'scale(1)'; (e.currentTarget as HTMLImageElement).style.opacity = '0.5' }}
                 />
@@ -251,8 +257,8 @@ export default function HomePage() {
               <ul className="mt-8 space-y-6">
                 {whyUs.map((item, i) => (
                   <li key={i} className="flex items-start gap-4">
-                    <svg width="18" height="14" viewBox="0 0 18 14" fill="none" style={{ flexShrink: 0, marginTop: '6px' }}>
-                      <path d="M1.5 7.5 C3 4.5 5 9.5 6.5 8.5 C8.5 7 13.5 1.5 16.5 0.5" stroke="var(--color-gold)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" style={{ flexShrink: 0, marginTop: '3px' }}>
+                      <path d="M3 9.5L7 13.5L15 5" stroke="var(--color-gold)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                     </svg>
                     <div>
                       <p style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, color: 'var(--color-text)', textTransform: 'uppercase', fontSize: '0.88rem', letterSpacing: '0.04em' }}>
@@ -267,7 +273,7 @@ export default function HomePage() {
               </ul>
 
               <div style={{ marginTop: '40px' }}>
-                <Link to="/contact" className="btn-dark">Get a Free Quote</Link>
+                <Link to="/contact" className="btn-copper">Get a Free Quote</Link>
               </div>
             </div>
           </div>
