@@ -1,40 +1,44 @@
-import Navigation from './sections/Navigation';
-import HeroSection from './sections/HeroSection';
-import TrustStripSection from './sections/TrustStripSection';
-import GallerySection from './sections/GallerySection';
-import AboutSection from './sections/AboutSection';
-import ServicesSection from './sections/ServicesSection';
-import ProcessSection from './sections/ProcessSection';
-import FieldDressingSection from './sections/FieldDressingSection';
-import ContactSection from './sections/ContactSection';
-import FooterSection from './sections/FooterSection';
-import EndStateSection from './sections/EndStateSection';
-import { useScrollReveal } from './hooks/useScrollReveal';
+import { Routes, Route, useLocation } from 'react-router'
+import { useEffect } from 'react'
+import Navigation from './sections/Navigation'
+import FooterSection from './sections/FooterSection'
+import HomePage from './pages/HomePage'
+import WhyPage from './pages/WhyPage'
+import FieldDressPage from './pages/FieldDressPage'
+import PricingPage from './pages/PricingPage'
+import AboutPage from './pages/AboutPage'
+import GalleryPage from './pages/GalleryPage'
+import ContactPage from './pages/ContactPage'
+import MapPage from './pages/MapPage'
+
+function ScrollToTop() {
+  const { pathname } = useLocation()
+  useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }) }, [pathname])
+  return null
+}
 
 export default function App() {
-  useScrollReveal(0.12);
-
   return (
     <>
       <Navigation />
-
+      <ScrollToTop />
       <main id="main">
-        <HeroSection />
-        <TrustStripSection />
-        <GallerySection />
-        <AboutSection />
-        <ServicesSection />
-        <ProcessSection />
-        <FieldDressingSection />
-        <ContactSection />
-        <FooterSection />
-        <EndStateSection />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/why" element={<WhyPage />} />
+          <Route path="/field-dress" element={<FieldDressPage />} />
+          <Route path="/pricing" element={<PricingPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/gallery" element={<GalleryPage />} />
+          <Route path="/work" element={<GalleryPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/map" element={<MapPage />} />
+          <Route path="/services" element={<PricingPage />} />
+          <Route path="/process" element={<FieldDressPage />} />
+        </Routes>
       </main>
-
-      {/* Mobile floating CTA */}
-      <a href="tel:3073543355" className="mobile-cta">
-        Call Now &middot; 307-354-3355
-      </a>
+      <FooterSection />
+      <a href="tel:3073543355" className="mobile-cta">Call Now · 307-354-3355</a>
     </>
-  );
+  )
 }

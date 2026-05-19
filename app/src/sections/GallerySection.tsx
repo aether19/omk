@@ -32,10 +32,10 @@ export default function GallerySection() {
   }, [lightbox, closeLightbox]);
 
   return (
-    <section id="work" data-scroll-reveal style={{ backgroundColor: 'var(--color-bg)' }}>
+    <section id="work" style={{ backgroundColor: 'var(--color-bg)' }}>
       <div className="max-w-[1200px] mx-auto px-6 pt-20 md:pt-24 pb-8">
         {/* Header */}
-        <div data-reveal>
+        <div>
           <p className="section-eyebrow">OUR WORK</p>
           <h2 className="section-heading mt-2">Crafted to Last a Lifetime</h2>
         </div>
@@ -45,7 +45,6 @@ export default function GallerySection() {
           {featuredImages.map((img, i) => (
             <div
               key={`featured-${i}`}
-              data-reveal
               className="gallery-card relative"
               style={{ aspectRatio: '3/4' }}
               onClick={() => openLightbox(img)}
@@ -68,13 +67,6 @@ export default function GallerySection() {
             </div>
           ))}
         </div>
-      </div>
-
-      {/* Section divider */}
-      <div className="section-divider" aria-hidden="true">
-        <span className="line" />
-        <span className="diamond" />
-        <span className="line" />
       </div>
 
       {/* Filter tabs */}
@@ -133,13 +125,6 @@ export default function GallerySection() {
             </div>
           ))}
         </div>
-      </div>
-
-      {/* Section divider */}
-      <div className="section-divider" aria-hidden="true">
-        <span className="line" />
-        <span className="diamond" />
-        <span className="line" />
       </div>
 
       {/* Lightbox */}

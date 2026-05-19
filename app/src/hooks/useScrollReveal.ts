@@ -1,26 +1,26 @@
-import { useEffect } from 'react';
+import { useEffect } from 'react'
 
-export function useScrollReveal(threshold = 0.12) {
+export function useScrollReveal(threshold = 0.06) {
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            const children = entry.target.querySelectorAll('[data-reveal]');
+            const children = entry.target.querySelectorAll('[data-reveal]')
             children.forEach((el, i) => {
-              (el as HTMLElement).style.transitionDelay = `${i * 80}ms`;
-              el.classList.add('revealed');
-            });
-            observer.unobserve(entry.target);
+              (el as HTMLElement).style.transitionDelay = `${i * 60}ms`
+              el.classList.add('revealed')
+            })
+            observer.unobserve(entry.target)
           }
-        });
+        })
       },
-      { threshold }
-    );
+      { threshold, rootMargin: '0px 0px -40px 0px' }
+    )
 
-    const sections = document.querySelectorAll('[data-scroll-reveal]');
-    sections.forEach((section) => observer.observe(section));
+    const sections = document.querySelectorAll('[data-scroll-reveal]')
+    sections.forEach((s) => observer.observe(s))
 
-    return () => observer.disconnect();
-  }, []);
+    return () => observer.disconnect()
+  }, [])
 }
