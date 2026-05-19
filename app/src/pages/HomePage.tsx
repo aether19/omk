@@ -39,7 +39,7 @@ export default function HomePage() {
       <HeroSection />
 
       {/* ── FEATURED GALLERY — dark ───────────────────────────── */}
-      <section data-scroll-reveal style={{ backgroundColor: 'var(--color-dark)' }}>
+      <section style={{ backgroundColor: 'var(--color-dark)' }}>
         <div className="max-w-[1280px] mx-auto px-6 pt-24 md:pt-28 pb-8">
           {/* Section heading — always visible, no reveal delay */}
           <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: '36px', flexWrap: 'wrap', gap: '16px' }}>
@@ -113,7 +113,7 @@ export default function HomePage() {
           {/* Bottom row — 4 equal, gap-[3px] to match top */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '3px', marginTop: '3px' }}>
             {galleryBottom.map((img, i) => (
-              <div key={i} className="gallery-card gallery-card-dark" style={{ aspectRatio: '1/1' }} data-reveal>
+              <div key={i} className="gallery-card gallery-card-dark" style={{ aspectRatio: '1/1' }}>
                 <img src={img.src} alt={img.alt} loading="lazy"
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 <div className="hover-overlay">
@@ -166,7 +166,7 @@ export default function HomePage() {
       </section>
 
       {/* ── SERVICES PREVIEW — dark ──────────────────────────── */}
-      <section data-scroll-reveal style={{ backgroundColor: 'var(--color-dark)' }}>
+      <section style={{ backgroundColor: 'var(--color-dark)' }}>
         <div className="max-w-[1280px] mx-auto px-6 py-20 md:py-24">
           <div className="flex items-end justify-between mb-10">
             <div>
@@ -178,9 +178,9 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px" style={{ background: 'var(--color-dark-border)' }}>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px" style={{ background: 'var(--color-dark)' }}>
             {services.map((svc, i) => (
-              <div key={i} data-reveal className="group relative overflow-hidden cursor-pointer"
+              <div key={i} className="group relative overflow-hidden cursor-pointer"
                 style={{ backgroundColor: 'var(--color-dark-surface)', aspectRatio: '4/3' }}>
                 <img src={svc.img} alt={svc.name} loading="lazy"
                   className="w-full h-full object-cover"
