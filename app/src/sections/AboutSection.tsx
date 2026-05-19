@@ -9,10 +9,7 @@ export default function AboutSection() {
               <img src="https://wildcountry307.com/wp-content/uploads/2025/10/Screenshot-2025-10-25-090320-1024x342.png"
                 alt="Wild Country Taxidermy shop interior" className="w-full object-cover"
                 style={{ aspectRatio: '16/6' }} loading="lazy" />
-              <div className="absolute hidden md:block" style={{ bottom: '-20px', left: '-20px', width: '140px', border: '1px solid var(--color-gold)', boxShadow: '0 8px 32px rgba(12,11,9,0.22)', background: 'var(--color-bg)', padding: '3px' }}>
-                <img src="https://wildcountry307.com/wp-content/uploads/2023/02/118196281_10223000827038280_6612351799532831131_n-300x225.jpg"
-                  alt="Doug and Laura Watts" className="w-full object-cover" style={{ aspectRatio: '4/3' }} loading="lazy" />
-              </div>
+
             </div>
           </div>
 

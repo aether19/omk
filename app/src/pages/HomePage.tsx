@@ -147,11 +147,7 @@ export default function HomePage() {
                   alt="Wild Country Taxidermy shop" className="w-full object-cover"
                   style={{ aspectRatio: '16/6', display: 'block' }} loading="lazy" />
               </div>
-              {/* Inset portrait */}
-              <div className="hidden md:block absolute" style={{ bottom: '-22px', left: '-22px', width: '148px', border: '1px solid var(--color-gold)', background: 'var(--color-bg)', padding: '4px', boxShadow: '0 12px 40px rgba(10,9,7,0.22)' }}>
-                <img src="https://wildcountry307.com/wp-content/uploads/2023/02/118196281_10223000827038280_6612351799532831131_n-300x225.jpg"
-                  alt="Doug and Laura Watts" className="w-full object-cover" style={{ aspectRatio: '4/3', display: 'block' }} loading="lazy" />
-              </div>
+
             </div>
 
             {/* Text */}
