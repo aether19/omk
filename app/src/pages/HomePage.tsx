@@ -20,7 +20,7 @@ const services = [
   { name: 'Fish & Replicas', img: 'https://wildcountry307.com/wp-content/uploads/2025/08/Screenshot_20250730_000812_Gallery-e1754485585917-1024x675.jpg', desc: 'Skin-on and replica mounts. Competition quality.' },
   { name: 'European Mounts', img: 'https://wildcountry307.com/wp-content/uploads/2024/01/Resized_20231212_161108-1-768x1024.jpeg', desc: 'Skull and antler — clean, bold, timeless.' },
   { name: 'Habitat Displays', img: 'https://wildcountry307.com/wp-content/uploads/2025/08/Screenshot_20250730_000710_Gallery-1024x675.jpg', desc: 'Custom driftwood, rock, and natural habitat builds.' },
-  { name: 'Birds & Small Game', img: 'https://wildcountry307.com/wp-content/uploads/2023/03/Slide-6.png', desc: 'Upland game, waterfowl, turkey, and small game mounts.' },
+  { name: 'Birds & Small Game', img: 'https://cdn.builder.io/api/v1/image/assets%2F256e4933475b4e70b4bdbc906fdb0009%2Fb4bc977737f24ebfa7b933a4cac19b6c?format=webp&width=800&height=1200', desc: 'Upland game, waterfowl, turkey, and small game mounts.' },
 ]
 
 const whyUs = [
