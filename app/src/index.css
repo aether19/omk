@@ -304,6 +304,23 @@
   }
   .btn-gold:hover { opacity: 0.88; }
 
+  /* Dark button — for use on light/cream backgrounds */
+  .btn-dark {
+    display: inline-block;
+    background-color: var(--color-dark);
+    color: var(--color-on-dark);
+    font-family: var(--font-heading);
+    font-size: 0.88rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 14px 36px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .btn-dark:hover { opacity: 0.82; }
+
   /* Copper CTA button */
   .btn-copper {
     display: inline-block;

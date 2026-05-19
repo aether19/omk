@@ -6,7 +6,7 @@ import ContactSection from '../sections/ContactSection'
 // top-left large | top-right B | top-right C | bottom 4
 const galleryMain   = { src: 'https://wildcountry307.com/wp-content/uploads/2024/01/20231229_152540-1-910x1024.jpg', alt: 'Bull elk shoulder mount', species: 'Bull Elk', type: 'Shoulder Mount' }
 const galleryTopR1  = { src: 'https://wildcountry307.com/wp-content/uploads/2025/08/Screenshot_20250730_000812_Gallery-e1754485585917-1024x675.jpg', alt: 'Award-winning fish habitat — 1st place Wyoming', species: 'Fish Habitat', type: '1st Place — Wyoming Show' }
-const galleryTopR2  = { src: 'https://wildcountry307.com/wp-content/uploads/2024/01/20231227_154537-1-768x1024.jpg', alt: 'Elk three-quarter mount', species: 'Elk', type: 'Three-Quarter Mount' }
+const galleryTopR2  = { src: 'https://wildcountry307.com/wp-content/uploads/2025/03/20250203_094907-576x1024.jpg', alt: 'Bighorn sheep shoulder mount', species: 'Bighorn Sheep', type: 'Shoulder Mount' }
 const galleryBottom = [
   { src: 'https://wildcountry307.com/wp-content/uploads/2024/01/Resized_20231212_161108-1-768x1024.jpeg', alt: 'Moose European mount', species: 'Moose', type: 'European Mount' },
   { src: 'https://wildcountry307.com/wp-content/uploads/2025/03/Screenshot_20250218_141333_Gallery-731x1024.jpg', alt: 'Mountain lion shoulder mount', species: 'Mountain Lion', type: 'Shoulder Mount' },
@@ -183,7 +183,7 @@ export default function HomePage() {
 
       {/* ── SERVICES PREVIEW — dark ──────────────────────────── */}
       <section className="grain-dark" style={{ backgroundColor: 'var(--color-dark)' }}>
-        <div className="max-w-[1280px] mx-auto px-6 pt-20 md:pt-24 pb-14 md:pb-16">
+        <div className="max-w-[1280px] mx-auto px-6 pt-10 md:pt-12 pb-14 md:pb-16">
           <div className="flex items-end justify-between mb-10">
             <div>
               <p className="section-eyebrow-dark">WHAT WE DO</p>
@@ -227,7 +227,7 @@ export default function HomePage() {
 
       {/* ── WHY CHOOSE US — light ────────────────────────────── */}
       <section style={{ backgroundColor: 'var(--color-bg)' }}>
-        <div className="max-w-[1280px] mx-auto px-6 pt-28 md:pt-32 pb-20 md:pb-24">
+        <div className="max-w-[1280px] mx-auto px-6 pt-14 md:pt-16 pb-20 md:pb-24">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
             {/* Left image */}
@@ -267,7 +267,7 @@ export default function HomePage() {
               </ul>
 
               <div style={{ marginTop: '40px' }}>
-                <Link to="/contact" className="btn-gold">Get a Free Quote</Link>
+                <Link to="/contact" className="btn-dark">Get a Free Quote</Link>
               </div>
             </div>
           </div>
