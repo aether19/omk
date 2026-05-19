@@ -20,7 +20,7 @@ const services = [
   { name: 'Fish & Replicas', img: 'https://wildcountry307.com/wp-content/uploads/2025/08/Screenshot_20250730_000812_Gallery-e1754485585917-1024x675.jpg', desc: 'Skin-on and replica mounts. Competition quality.' },
   { name: 'European Mounts', img: 'https://wildcountry307.com/wp-content/uploads/2024/01/Resized_20231212_161108-1-768x1024.jpeg', desc: 'Skull and antler — clean, bold, timeless.' },
   { name: 'Habitat Displays', img: 'https://wildcountry307.com/wp-content/uploads/2025/08/Screenshot_20250730_000710_Gallery-1024x675.jpg', desc: 'Custom driftwood, rock, and natural habitat builds.' },
-  { name: 'Birds & Small Game', img: 'https://wildcountry307.com/wp-content/uploads/2024/01/20240113_150347-1-768x1024.jpg', desc: 'Upland game, waterfowl, turkey, and small game mounts.' },
+  { name: 'Birds & Small Game', img: 'https://wildcountry307.com/wp-content/uploads/2023/03/Slide-6.png', desc: 'Upland game, waterfowl, turkey, and small game mounts.' },
 ]
 
 const whyUs = [
@@ -178,7 +178,7 @@ export default function HomePage() {
             {services.map((svc, i) => (
               <div key={i} className="group relative overflow-hidden cursor-pointer"
                 style={{ backgroundColor: 'var(--color-dark-surface)', aspectRatio: '4/3' }}>
-                <img src={svc.img} alt={svc.name} loading="lazy"
+                <img src={svc.img} alt={`${svc.name} — Wild Country Taxidermy`} loading="lazy"
                   className="w-full h-full object-cover"
                   style={{ opacity: 0.5, transition: 'transform 500ms ease, opacity 400ms ease' }}
                   onMouseEnter={e => { (e.currentTarget as HTMLImageElement).style.transform = 'scale(1.06)'; (e.currentTarget as HTMLImageElement).style.opacity = '0.32' }}
