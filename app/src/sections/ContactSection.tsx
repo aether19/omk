@@ -26,7 +26,7 @@ export default function ContactSection() {
 
   return (
     <section id="contact" className="grain-dark" style={{ backgroundColor: 'var(--color-dark)' }}>
-      <div className="max-w-[1280px] mx-auto px-6 pt-14 md:pt-16 pb-24 md:pb-28">
+      <div className="max-w-[1280px] mx-auto px-6 pt-6 md:pt-8 pb-24 md:pb-28">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-14">
 
           {/* Left: Info */}

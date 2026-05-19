@@ -15,7 +15,7 @@ const galleryBottom = [
 ]
 
 const services = [
-  { name: 'Shoulder Mounts', img: 'https://wildcountry307.com/wp-content/uploads/2024/04/20240324_155144-768x1024.jpg', desc: 'Deer, elk, antelope, bighorn and more.', pos: 'center center' },
+  { name: 'Shoulder Mounts', img: 'https://wildcountry307.com/wp-content/uploads/2024/01/20231229_152540-1-910x1024.jpg', desc: 'Deer, elk, antelope, bighorn and more.', pos: 'center 20%' },
   { name: 'Life-Size Mounts', img: 'https://wildcountry307.com/wp-content/uploads/2025/03/20250220_103007-scaled-e1741364551797-1024x669.jpg', desc: 'Full-body habitat displays, built to tell the whole story.', pos: 'center center' },
   { name: 'Fish & Replicas', img: 'https://wildcountry307.com/wp-content/uploads/2025/08/Screenshot_20250730_000812_Gallery-e1754485585917-1024x675.jpg', desc: 'Skin-on and replica mounts. Competition quality.', pos: 'center center' },
   { name: 'European Mounts', img: 'https://wildcountry307.com/wp-content/uploads/2024/01/Resized_20231212_161108-1-768x1024.jpeg', desc: 'Skull and antler — clean, bold, timeless.', pos: 'center 35%' },
@@ -124,7 +124,7 @@ export default function HomePage() {
 
       {/* ── ABOUT TEASER — light ─────────────────────────────── */}
       <section style={{ backgroundColor: 'var(--color-bg)' }}>
-        <div className="max-w-[1280px] mx-auto px-6 pt-8 md:pt-10 pb-28 md:pb-32">
+        <div className="max-w-[1280px] mx-auto px-6 pt-8 md:pt-10 pb-10 md:pb-12">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
             {/* Images — large + overlap bottom-left */}
