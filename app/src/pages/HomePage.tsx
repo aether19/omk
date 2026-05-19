@@ -5,42 +5,15 @@ import ReviewsSection from '../sections/ReviewsSection'
 import ContactSection from '../sections/ContactSection'
 import FieldDressingSection from '../sections/FieldDressingSection'
 
-const featuredGallery = [
-  {
-    src: 'https://wildcountry307.com/wp-content/uploads/2025/03/20250220_103007-scaled-e1741364551797-1024x669.jpg',
-    alt: 'Mountain lion life-size habitat mount — leaping pose',
-    species: 'Mountain Lion', type: 'Life-Size Habitat', large: true,
-  },
-  {
-    src: 'https://wildcountry307.com/wp-content/uploads/2025/08/Screenshot_20250730_000812_Gallery-e1754485585917-1024x675.jpg',
-    alt: 'Award-winning fish habitat display — 1st place Wyoming',
-    species: 'Fish Habitat', type: '1st Place — Wyoming Show',
-  },
-  {
-    src: 'https://wildcountry307.com/wp-content/uploads/2024/01/20231229_152540-1-910x1024.jpg',
-    alt: 'Bull elk shoulder mount',
-    species: 'Bull Elk', type: 'Shoulder Mount',
-  },
-  {
-    src: 'https://wildcountry307.com/wp-content/uploads/2025/03/20250303_135936-1024x828.jpg',
-    alt: 'Bighorn sheep European mount',
-    species: 'Bighorn Sheep', type: 'European Mount',
-  },
-  {
-    src: 'https://wildcountry307.com/wp-content/uploads/2025/03/Screenshot_20250218_141333_Gallery-731x1024.jpg',
-    alt: 'Mountain lion shoulder mount — intense expression',
-    species: 'Mountain Lion', type: 'Shoulder Mount',
-  },
-  {
-    src: 'https://wildcountry307.com/wp-content/uploads/2025/03/20250227_150526-790x1024.jpg',
-    alt: 'Kokanee salmon on driftwood display',
-    species: 'Kokanee Salmon', type: 'Driftwood Display',
-  },
-  {
-    src: 'https://wildcountry307.com/wp-content/uploads/2024/01/20240324_155144-768x1024.jpg',
-    alt: 'Elk competition mount — 3rd place',
-    species: 'Elk', type: 'Competition Mount',
-  },
+// top-left large | top-right B | top-right C | bottom 4
+const galleryMain   = { src: 'https://wildcountry307.com/wp-content/uploads/2025/03/20250220_103007-scaled-e1741364551797-1024x669.jpg', alt: 'Mountain lion life-size habitat mount', species: 'Mountain Lion', type: 'Life-Size Habitat' }
+const galleryTopR1  = { src: 'https://wildcountry307.com/wp-content/uploads/2025/08/Screenshot_20250730_000812_Gallery-e1754485585917-1024x675.jpg', alt: 'Award-winning fish habitat — 1st place Wyoming', species: 'Fish Habitat', type: '1st Place — Wyoming Show' }
+const galleryTopR2  = { src: 'https://wildcountry307.com/wp-content/uploads/2024/01/20231229_152540-1-910x1024.jpg', alt: 'Bull elk shoulder mount', species: 'Bull Elk', type: 'Shoulder Mount' }
+const galleryBottom = [
+  { src: 'https://wildcountry307.com/wp-content/uploads/2024/01/Resized_20231212_161108-1-768x1024.jpeg', alt: 'Moose European mount', species: 'Moose', type: 'European Mount' },
+  { src: 'https://wildcountry307.com/wp-content/uploads/2025/03/Screenshot_20250218_141333_Gallery-731x1024.jpg', alt: 'Mountain lion shoulder mount', species: 'Mountain Lion', type: 'Shoulder Mount' },
+  { src: 'https://wildcountry307.com/wp-content/uploads/2025/03/20250227_150526-790x1024.jpg', alt: 'Kokanee salmon driftwood display', species: 'Kokanee Salmon', type: 'Driftwood Display' },
+  { src: 'https://wildcountry307.com/wp-content/uploads/2024/04/20240324_154741-854x1024.jpg', alt: 'Caribou habitat mount', species: 'Caribou', type: 'Habitat Mount' },
 ]
 
 const services = [
@@ -79,37 +52,63 @@ export default function HomePage() {
             </Link>
           </div>
 
-          {/* Top grid: large left (col-span 3) + 2 stacked right (col-span 2) */}
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-1 mb-1">
-            <div
-              className="gallery-card gallery-card-dark md:col-span-3"
-              style={{ aspectRatio: '4/3' }}
-              data-reveal
-            >
-              <img src={featuredGallery[0].src} alt={featuredGallery[0].alt}
-                loading="eager" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 25%' }} />
+          {/* Unified grid — no gap between rows, pixel-perfect 3fr/2fr split */}
+          <div
+            data-reveal
+            style={{
+              display: 'grid',
+              gridTemplateColumns: '3fr 2fr',
+              gridTemplateRows: 'clamp(200px, 28vw, 380px) clamp(200px, 28vw, 380px)',
+              gap: '3px',
+            }}
+            className="hidden md:grid"
+          >
+            {/* A — large left, spans both rows */}
+            <div className="gallery-card gallery-card-dark" style={{ gridRow: '1 / 3', overflow: 'hidden' }}>
+              <img src={galleryMain.src} alt={galleryMain.alt} loading="eager"
+                style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 25%' }} />
               <div className="hover-overlay">
-                <span className="species-name">{featuredGallery[0].species}</span>
-                <span className="mount-type">{featuredGallery[0].type}</span>
+                <span className="species-name">{galleryMain.species}</span>
+                <span className="mount-type">{galleryMain.type}</span>
               </div>
             </div>
-            <div className="md:col-span-2 flex flex-col gap-1">
-              {featuredGallery.slice(1, 3).map((img, i) => (
-                <div key={i} className="gallery-card gallery-card-dark" style={{ flex: 1, minHeight: '180px' }} data-reveal>
-                  <img src={img.src} alt={img.alt} loading="eager"
-                    style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                  <div className="hover-overlay">
-                    <span className="species-name">{img.species}</span>
-                    <span className="mount-type" style={i === 0 ? { color: 'var(--color-gold)' } : {}}>{img.type}</span>
-                  </div>
-                </div>
-              ))}
+            {/* B — top right */}
+            <div className="gallery-card gallery-card-dark" style={{ overflow: 'hidden' }}>
+              <img src={galleryTopR1.src} alt={galleryTopR1.alt} loading="eager"
+                style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              <div className="hover-overlay">
+                <span className="species-name">{galleryTopR1.species}</span>
+                <span className="mount-type" style={{ color: 'var(--color-gold)' }}>{galleryTopR1.type}</span>
+              </div>
+            </div>
+            {/* C — bottom right */}
+            <div className="gallery-card gallery-card-dark" style={{ overflow: 'hidden' }}>
+              <img src={galleryTopR2.src} alt={galleryTopR2.alt} loading="lazy"
+                style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              <div className="hover-overlay">
+                <span className="species-name">{galleryTopR2.species}</span>
+                <span className="mount-type">{galleryTopR2.type}</span>
+              </div>
             </div>
           </div>
 
-          {/* Bottom row: 4 equal */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-1">
-            {featuredGallery.slice(3).map((img, i) => (
+          {/* Mobile: stack all top images vertically */}
+          <div className="grid grid-cols-1 gap-1 md:hidden">
+            {[galleryMain, galleryTopR1, galleryTopR2].map((img, i) => (
+              <div key={i} className="gallery-card gallery-card-dark" style={{ aspectRatio: '16/9' }}>
+                <img src={img.src} alt={img.alt} loading={i === 0 ? 'eager' : 'lazy'}
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                <div className="hover-overlay">
+                  <span className="species-name">{img.species}</span>
+                  <span className="mount-type">{img.type}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Bottom row — 4 equal, gap-[3px] to match top */}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '3px', marginTop: '3px' }}>
+            {galleryBottom.map((img, i) => (
               <div key={i} className="gallery-card gallery-card-dark" style={{ aspectRatio: '1/1' }} data-reveal>
                 <img src={img.src} alt={img.alt} loading="lazy"
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
@@ -234,8 +233,8 @@ export default function HomePage() {
             {/* Left image */}
             <div data-reveal>
               <img
-                src="https://wildcountry307.com/wp-content/uploads/2023/03/Slide-4.png"
-                alt="Doug and Laura in the field"
+                src="https://wildcountry307.com/wp-content/uploads/2025/03/20250306_102239-473x1024.jpg"
+                alt="Mount in progress — craftsmanship in the shop"
                 className="w-full object-cover"
                 style={{ maxHeight: '520px', border: '1px solid var(--color-border)' }}
                 loading="lazy"
