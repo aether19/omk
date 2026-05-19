@@ -5,13 +5,13 @@
 @layer base {
   :root {
     /* Wild Country Taxidermy — Dark Ember Palette */
-    --color-bg: #F5F0E8;
-    --color-surface: #EBE3D2;
-    --color-surface-2: #DFD6C2;
+    --color-bg: #F8F4EE;
+    --color-surface: #EEE8DA;
+    --color-surface-2: #E4DACC;
 
     /* Primary accent: copper-amber (replaces forest green) */
     --color-green: #B86C15;
-    --color-green-dark: #0C0B09;
+    --color-green-dark: #0A0907;
 
     --color-leather: #8C3E12;
     --color-gold: #D4921C;
@@ -23,8 +23,8 @@
     --color-error: #8B1A1A;
 
     /* Dark section utilities */
-    --color-dark: #0C0B09;
-    --color-dark-surface: #181410;
+    --color-dark: #0A0907;
+    --color-dark-surface: #141210;
     --color-dark-surface-2: #221E18;
     --color-dark-border: #2E2820;
     --color-on-dark: #EDE8DC;

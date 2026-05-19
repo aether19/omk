@@ -1,119 +1,111 @@
 import { useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
-gsap.registerPlugin(ScrollTrigger)
 
 export default function HeroSection() {
-  const sectionRef = useRef<HTMLElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
-  const bottomStripRef = useRef<HTMLDivElement>(null)
   const navigate = useNavigate()
 
+  // Simple entrance — fade + slide up on mount
   useEffect(() => {
-    const section = sectionRef.current
-    const content = contentRef.current
-    const strip = bottomStripRef.current
-    if (!section || !content || !strip) return
-
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: 'top top',
-          end: '+=140%',
-          pin: true,
-          scrub: 0.6,
-          onLeaveBack: () => {
-            gsap.set([content, strip], { clearProps: 'all' })
-          },
-        },
+    const el = contentRef.current
+    if (!el) return
+    el.style.opacity = '0'
+    el.style.transform = 'translateY(28px)'
+    const raf = requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        el.style.transition = 'opacity 900ms ease, transform 900ms ease'
+        el.style.opacity = '1'
+        el.style.transform = 'translateY(0)'
       })
-
-      tl.fromTo(
-        content.querySelectorAll('.hero-animate'),
-        { y: 30, opacity: 0 },
-        { y: 0, opacity: 1, stagger: 0.05, duration: 0.3 },
-        0
-      )
-      tl.fromTo(strip, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3 }, 0.1)
-      tl.to(content.querySelectorAll('.hero-animate'), { opacity: 0, y: -20, stagger: 0.03, duration: 0.25 }, 0.75)
-      tl.to(strip, { y: 40, opacity: 0, duration: 0.25 }, 0.75)
-    }, section)
-
-    return () => ctx.revert()
+    })
+    return () => cancelAnimationFrame(raf)
   }, [])
 
   return (
-    <section ref={sectionRef} className="relative min-h-[100dvh] flex items-center overflow-hidden">
-      {/* Background image */}
+    <section className="relative flex items-center overflow-hidden" style={{ minHeight: '100dvh' }}>
+
+      {/* Background — mountain lion drama shot */}
       <div className="absolute inset-0" style={{
-        backgroundImage: `url('https://wildcountry307.com/wp-content/uploads/2025/08/Screenshot_20250730_000812_Gallery-e1754485585917-1024x675.jpg')`,
+        backgroundImage: `url('https://wildcountry307.com/wp-content/uploads/2025/03/20250220_103007-scaled-e1741364551797-1024x669.jpg')`,
         backgroundSize: 'cover',
-        backgroundPosition: 'center',
+        backgroundPosition: 'center 30%',
       }} />
 
-      {/* Overlay — darker, more dramatic */}
+      {/* Overlay — 30% darker than before */}
       <div className="absolute inset-0" style={{
-        background: 'linear-gradient(to right, rgba(12,11,9,0.82) 0%, rgba(12,11,9,0.60) 35%, rgba(12,11,9,0.18) 60%, rgba(12,11,9,0.04) 75%)',
+        background: 'linear-gradient(105deg, rgba(12,11,9,0.88) 0%, rgba(12,11,9,0.72) 40%, rgba(12,11,9,0.30) 70%, rgba(12,11,9,0.10) 100%)',
       }} />
+
+      {/* Thin gold top bar */}
+      <div className="absolute top-0 left-0 right-0" style={{ height: '2px', background: 'linear-gradient(to right, var(--color-gold), transparent 70%)', zIndex: 2 }} />
 
       {/* Content */}
-      <div ref={contentRef} className="relative z-10 px-6 md:px-12 lg:px-20 max-w-[640px] pt-[64px]"
-        style={{ marginLeft: 'clamp(1rem, 5vw, 8vw)' }}>
-
-        <p className="hero-animate" style={{
-          fontFamily: 'var(--font-mono)', fontSize: '0.68rem', letterSpacing: '0.2em',
-          textTransform: 'uppercase', color: 'var(--color-gold)', marginBottom: '8px',
+      <div
+        ref={contentRef}
+        className="relative z-10 px-6 md:px-12 lg:px-24"
+        style={{ marginLeft: 'clamp(0rem, 4vw, 6vw)', maxWidth: '680px', paddingTop: '68px' }}
+      >
+        <h1 style={{
+          fontFamily: 'var(--font-hero)',
+          fontSize: 'clamp(3rem, 6vw, 5.8rem)',
+          fontWeight: 700,
+          color: '#fff',
+          lineHeight: 1.02,
+          letterSpacing: '-0.01em',
         }}>
-          WASHAM, WYOMING &middot; EST. 2013
-        </p>
-
-        <p className="hero-animate" style={{
-          fontFamily: 'var(--font-mono)', fontSize: '0.58rem', letterSpacing: '0.14em',
-          color: 'rgba(237,232,220,0.45)', marginBottom: '0',
-        }}>
-          41.0&deg;N &nbsp; 109.7&deg;W
-        </p>
-
-        {/* Gold rule */}
-        <div className="hero-animate" style={{ width: '40px', height: '2px', background: 'var(--color-gold)', margin: '20px 0' }} />
-
-        <h1 className="hero-animate hero-headline" style={{ color: 'var(--color-on-dark)' }}>
-          Your Trophy.<br />Preserved for<br />Generations.
+          Your Trophy.<br />
+          <span style={{ color: 'var(--color-gold)' }}>Preserved</span><br />
+          for Generations.
         </h1>
 
-        <p className="hero-animate" style={{
-          fontFamily: 'var(--font-body)', fontSize: '1rem',
-          color: 'rgba(237,232,220,0.72)', maxWidth: '400px', marginTop: '20px', lineHeight: 1.7,
+        <div style={{ width: '52px', height: '2px', background: 'var(--color-gold)', margin: '28px 0' }} />
+
+        <p style={{
+          fontFamily: 'var(--font-body)',
+          fontSize: '1.05rem',
+          color: 'rgba(237,232,220,0.78)',
+          maxWidth: '420px',
+          lineHeight: 1.75,
         }}>
           Family-run taxidermy for Utah and Wyoming hunters — built on craft and real attention to detail.
         </p>
 
-        <div className="hero-animate flex flex-wrap gap-4" style={{ marginTop: '36px' }}>
-          <button onClick={() => navigate('/work')} className="btn-gold">
+        <div className="flex flex-wrap gap-4" style={{ marginTop: '40px' }}>
+          <button
+            onClick={() => navigate('/work')}
+            className="btn-gold"
+            style={{ fontSize: '0.85rem', letterSpacing: '0.07em' }}
+          >
             View Our Work
           </button>
-          <button onClick={() => navigate('/contact')} className="btn-outline-dark">
+          <button
+            onClick={() => navigate('/contact')}
+            className="btn-outline-dark"
+            style={{ fontSize: '0.85rem', letterSpacing: '0.07em' }}
+          >
             Get a Free Quote
           </button>
         </div>
+
+        {/* Subtle location badge — bottom left */}
+        <div style={{ marginTop: '72px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <div style={{ width: '24px', height: '1px', background: 'var(--color-gold)', opacity: 0.6 }} />
+          <span style={{
+            fontFamily: 'var(--font-mono)',
+            fontSize: '0.62rem',
+            letterSpacing: '0.14em',
+            color: 'rgba(237,232,220,0.42)',
+            textTransform: 'uppercase',
+          }}>
+            Washam, WY &nbsp;·&nbsp; Est. 2013
+          </span>
+        </div>
       </div>
 
-      {/* Bottom strip */}
-      <div ref={bottomStripRef} className="absolute bottom-0 left-0 right-0 z-10 flex items-center justify-center gap-6 md:gap-10"
-        style={{ background: 'rgba(12,11,9,0.72)', borderTop: '1px solid rgba(212,146,28,0.2)', height: '44px' }}>
-        {['Open 7 Days by Appointment', '307-354-3355', 'Washam, WY · Manila, UT'].map((text, i) => (
-          <span key={i} className="flex items-center gap-6 md:gap-10">
-            {i > 0 && (
-              <span className="hidden md:inline" style={{ color: 'rgba(212,146,28,0.35)', fontFamily: 'var(--font-mono)', fontSize: '0.75rem' }}>|</span>
-            )}
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.62rem', letterSpacing: '0.08em', color: 'rgba(237,232,220,0.55)' }}>
-              {text}
-            </span>
-          </span>
-        ))}
+      {/* Scroll indicator */}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2" style={{ zIndex: 2 }}>
+        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.58rem', letterSpacing: '0.16em', color: 'rgba(237,232,220,0.35)', textTransform: 'uppercase' }}>scroll</span>
+        <div style={{ width: '1px', height: '36px', background: 'linear-gradient(to bottom, var(--color-gold), transparent)', opacity: 0.5 }} />
       </div>
     </section>
   )
