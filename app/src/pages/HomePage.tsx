@@ -15,7 +15,7 @@ const galleryBottom = [
 ]
 
 const services = [
-  { name: 'Shoulder Mounts', img: 'https://wildcountry307.com/wp-content/uploads/2024/01/20231227_154537-1-768x1024.jpg', desc: 'Deer, elk, antelope, bighorn and more.' },
+  { name: 'Shoulder Mounts', img: 'https://wildcountry307.com/wp-content/uploads/2024/04/20240324_155144-768x1024.jpg', desc: 'Deer, elk, antelope, bighorn and more.' },
   { name: 'Life-Size Mounts', img: 'https://wildcountry307.com/wp-content/uploads/2025/03/20250220_103007-scaled-e1741364551797-1024x669.jpg', desc: 'Full-body habitat displays, built to tell the whole story.' },
   { name: 'Fish & Replicas', img: 'https://wildcountry307.com/wp-content/uploads/2025/08/Screenshot_20250730_000812_Gallery-e1754485585917-1024x675.jpg', desc: 'Skin-on and replica mounts. Competition quality.' },
   { name: 'European Mounts', img: 'https://wildcountry307.com/wp-content/uploads/2024/01/Resized_20231212_161108-1-768x1024.jpeg', desc: 'Skull and antler — clean, bold, timeless.' },
@@ -141,8 +141,8 @@ export default function HomePage() {
               <div style={{
                 position: 'absolute',
                 bottom: 0,
-                left: '24px',
-                width: '58%',
+                left: '16px',
+                width: '68%',
                 border: '3px solid var(--color-bg)',
                 outline: '1px solid var(--color-border)',
                 boxShadow: '0 6px 24px rgba(0,0,0,0.18)',
@@ -152,7 +152,7 @@ export default function HomePage() {
                   src="https://wildcountry307.com/wp-content/uploads/2025/10/Screenshot-2025-10-25-090320-1024x342.png"
                   alt="Wild Country Taxidermy shop"
                   className="w-full object-cover"
-                  style={{ display: 'block', aspectRatio: '16/7' }}
+                  style={{ display: 'block', aspectRatio: '16/6' }}
                   loading="lazy"
                 />
               </div>
