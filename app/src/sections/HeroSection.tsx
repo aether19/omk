@@ -42,16 +42,6 @@ export default function HeroSection() {
         style={{ marginLeft: 'clamp(0rem, 4vw, 6vw)', maxWidth: '700px', paddingTop: '68px' }}
       >
         {/* Authentic quote — not AI copywriting */}
-        <p style={{
-          fontFamily: 'var(--font-mono)',
-          fontSize: '0.62rem',
-          letterSpacing: '0.18em',
-          color: 'rgba(184,134,11,0.7)',
-          textTransform: 'uppercase',
-          marginBottom: '22px',
-        }}>
-          Wild Country Taxidermy · Washam, WY
-        </p>
 
         <h1 style={{
           fontFamily: 'var(--font-hero)',
