@@ -41,14 +41,19 @@ export default function HomePage() {
 
       {/* ── FEATURED GALLERY — dark ───────────────────────────── */}
       <section data-scroll-reveal style={{ backgroundColor: 'var(--color-dark)' }}>
-        <div className="max-w-[1280px] mx-auto px-6 pt-20 md:pt-24 pb-6">
-          <div className="flex items-end justify-between mb-10" data-reveal>
+        <div className="max-w-[1280px] mx-auto px-6 pt-24 md:pt-28 pb-8">
+          {/* Section heading — always visible, no reveal delay */}
+          <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: '36px', flexWrap: 'wrap', gap: '16px' }}>
             <div>
-              <p className="section-eyebrow-dark">OUR WORK</p>
-              <h2 className="section-heading-dark mt-1">Crafted to Last a Lifetime</h2>
+              <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--color-gold)', marginBottom: '8px' }}>
+                OUR WORK
+              </p>
+              <h2 style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, fontSize: 'clamp(2.2rem, 4vw, 3.4rem)', textTransform: 'uppercase', color: '#fff', lineHeight: 1.05, letterSpacing: '0.02em' }}>
+                Crafted to Last<br className="hidden md:block" /> a Lifetime
+              </h2>
             </div>
-            <Link to="/work" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', letterSpacing: '0.12em', color: 'var(--color-gold)', textDecoration: 'none', whiteSpace: 'nowrap', paddingBottom: '3px', borderBottom: '1px solid rgba(212,146,28,0.5)' }}>
-              VIEW ALL →
+            <Link to="/work" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', letterSpacing: '0.14em', color: 'var(--color-gold)', textDecoration: 'none', paddingBottom: '3px', borderBottom: '1px solid rgba(212,146,28,0.45)', whiteSpace: 'nowrap', alignSelf: 'flex-end' }}>
+              VIEW ALL WORK →
             </Link>
           </div>
 
@@ -178,7 +183,7 @@ export default function HomePage() {
       {/* ── SERVICES PREVIEW — dark ──────────────────────────── */}
       <section data-scroll-reveal style={{ backgroundColor: 'var(--color-dark)' }}>
         <div className="max-w-[1280px] mx-auto px-6 py-20 md:py-24">
-          <div className="flex items-end justify-between mb-10" data-reveal>
+          <div className="flex items-end justify-between mb-10">
             <div>
               <p className="section-eyebrow-dark">WHAT WE DO</p>
               <h2 className="section-heading-dark mt-1">Expert Craftsmanship</h2>

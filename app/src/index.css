@@ -108,7 +108,7 @@
   /* Section eyebrow label */
   .section-eyebrow {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.70rem;
     font-weight: 400;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -126,7 +126,7 @@
   /* Section heading */
   .section-heading {
     font-family: var(--font-heading);
-    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-size: clamp(2.2rem, 4.5vw, 3.6rem);
     font-weight: 700;
     text-transform: uppercase;
     color: var(--color-text);
@@ -134,7 +134,7 @@
   }
   .section-heading-dark {
     font-family: var(--font-heading);
-    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-size: clamp(2.2rem, 4.5vw, 3.6rem);
     font-weight: 700;
     text-transform: uppercase;
     color: var(--color-on-dark);
@@ -209,7 +209,7 @@
   [data-reveal] {
     opacity: 0;
     transform: translateY(18px);
-    transition: opacity 380ms ease-out, transform 380ms ease-out;
+    transition: opacity 440ms cubic-bezier(0.22,1,0.36,1), transform 440ms cubic-bezier(0.22,1,0.36,1);
   }
   [data-reveal].revealed {
     opacity: 1;

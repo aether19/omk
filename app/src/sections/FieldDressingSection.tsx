@@ -1,82 +1,98 @@
-import { useEffect, useRef } from 'react'
-import { useNavigate } from 'react-router'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
-gsap.registerPlugin(ScrollTrigger)
+import { Link } from 'react-router'
 
 export default function FieldDressingSection() {
-  const sectionRef = useRef<HTMLElement>(null)
-  const contentRef = useRef<HTMLDivElement>(null)
-  const navigate = useNavigate()
-
-  useEffect(() => {
-    const section = sectionRef.current
-    const content = contentRef.current
-    if (!section || !content) return
-
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: 'top top',
-          end: '+=130%',
-          pin: true,
-          scrub: 0.7,
-        },
-      })
-      tl.fromTo(
-        content.querySelectorAll('.fd-animate'),
-        { y: 40, opacity: 0 },
-        { y: 0, opacity: 1, stagger: 0.06, duration: 0.3 },
-        0
-      )
-      tl.to(
-        content.querySelectorAll('.fd-animate'),
-        { x: -60, opacity: 0, stagger: 0.03, duration: 0.25 },
-        0.72
-      )
-    }, section)
-
-    return () => ctx.revert()
-  }, [])
-
   return (
-    <section ref={sectionRef} className="relative min-h-[100dvh] flex items-center overflow-hidden">
-      <div className="absolute inset-0" style={{
-        backgroundImage: `url('https://wildcountry307.com/wp-content/uploads/2023/03/Corrected-Slide-1.png')`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-      }} />
-      <div className="absolute inset-0" style={{
-        background: 'linear-gradient(to right, rgba(12,11,9,0.85) 0%, rgba(12,11,9,0.55) 50%, rgba(12,11,9,0.18) 100%)',
-      }} />
+    <section style={{ backgroundColor: 'var(--color-dark)', position: 'relative', overflow: 'hidden' }}>
 
-      <div ref={contentRef} className="relative z-10 px-6 md:px-12 lg:px-20 max-w-[600px]"
-        style={{ marginLeft: 'clamp(1rem, 5vw, 8vw)' }}>
-        <p className="fd-animate" style={{
-          fontFamily: 'var(--font-mono)', fontSize: '0.68rem', letterSpacing: '0.2em',
-          textTransform: 'uppercase', color: 'var(--color-gold)', marginBottom: '16px',
-        }}>FREE RESOURCE</p>
+      {/* Background decorative — large watermark text */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          pointerEvents: 'none',
+          userSelect: 'none',
+          overflow: 'hidden',
+        }}
+      >
+        <span style={{
+          fontFamily: 'var(--font-heading)',
+          fontSize: 'clamp(6rem, 20vw, 18rem)',
+          fontWeight: 900,
+          letterSpacing: '0.06em',
+          textTransform: 'uppercase',
+          color: 'rgba(212,146,28,0.04)',
+          whiteSpace: 'nowrap',
+          lineHeight: 1,
+        }}>
+          FIELD GUIDE
+        </span>
+      </div>
 
-        <h2 className="fd-animate" style={{
-          fontFamily: 'var(--font-hero)', fontSize: 'clamp(2rem, 4vw, 3.4rem)',
-          fontWeight: 700, color: 'var(--color-on-dark)', lineHeight: 1.1, maxWidth: '480px',
+      {/* Top gold rule */}
+      <div style={{ height: '1px', background: 'linear-gradient(to right, transparent, var(--color-gold), transparent)', opacity: 0.25 }} />
+
+      <div className="max-w-[800px] mx-auto px-6 py-24 md:py-32 relative z-10 text-center">
+
+        {/* Eyebrow */}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '16px', marginBottom: '32px' }}>
+          <div style={{ flex: 1, maxWidth: '60px', height: '1px', background: 'var(--color-gold)', opacity: 0.45 }} />
+          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', letterSpacing: '0.22em', color: 'var(--color-gold)', textTransform: 'uppercase', margin: 0 }}>
+            FREE RESOURCE
+          </p>
+          <div style={{ flex: 1, maxWidth: '60px', height: '1px', background: 'var(--color-gold)', opacity: 0.45 }} />
+        </div>
+
+        {/* Headline */}
+        <h2 style={{
+          fontFamily: 'var(--font-hero)',
+          fontSize: 'clamp(2rem, 4.5vw, 3.6rem)',
+          fontWeight: 700,
+          color: 'var(--color-on-dark)',
+          lineHeight: 1.12,
+          maxWidth: '680px',
+          margin: '0 auto',
         }}>
           Good Field Care Starts Before You Leave Camp.
         </h2>
 
-        <p className="fd-animate" style={{
-          fontFamily: 'var(--font-body)', fontSize: '1rem',
-          color: 'rgba(237,232,220,0.70)', lineHeight: 1.7, maxWidth: '420px', marginTop: '20px',
+        {/* Body */}
+        <p style={{
+          fontFamily: 'var(--font-body)',
+          fontSize: '1rem',
+          color: 'var(--color-on-dark-muted)',
+          lineHeight: 1.78,
+          maxWidth: '520px',
+          margin: '24px auto 0',
         }}>
-          Proper handling in the field makes a real difference in the finished mount. The free guide walks through every step.
+          Proper handling in the field makes a real difference in the finished mount. Doug and Laura put together a free step-by-step guide that covers everything from the shot to the shop.
         </p>
 
-        <button className="fd-animate btn-gold" style={{ marginTop: '36px' }}>
-          Download the Field Dressing Guide
-        </button>
+        {/* CTA */}
+        <div style={{ marginTop: '40px' }}>
+          <button className="btn-gold" style={{ fontSize: '0.88rem', letterSpacing: '0.08em' }}>
+            Download the Field Dressing Guide
+          </button>
+        </div>
+
+        {/* Trust micro-copy */}
+        <p style={{
+          fontFamily: 'var(--font-mono)',
+          fontSize: '0.64rem',
+          letterSpacing: '0.1em',
+          color: 'rgba(138,120,96,0.6)',
+          marginTop: '20px',
+          textTransform: 'uppercase',
+        }}>
+          Free · No email required
+        </p>
       </div>
+
+      {/* Bottom gold rule */}
+      <div style={{ height: '1px', background: 'linear-gradient(to right, transparent, var(--color-gold), transparent)', opacity: 0.25 }} />
     </section>
   )
 }
