@@ -127,13 +127,34 @@ export default function HomePage() {
         <div className="max-w-[1280px] mx-auto px-6 pt-14 md:pt-16 pb-28 md:pb-32">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
-            {/* Image */}
-            <div className="relative order-2 lg:order-1">
-              <div style={{ border: '2px solid var(--color-border)', padding: '5px' }}>
+            {/* Images — large + overlap bottom-left */}
+            <div className="order-2 lg:order-1" style={{ position: 'relative', paddingBottom: '80px' }}>
+              {/* Large: couple at Flaming Gorge */}
+              <img
+                src="https://cdn.builder.io/api/v1/image/assets%2F256e4933475b4e70b4bdbc906fdb0009%2F665186eae02147e1be19bdf318de9a73?format=webp&width=800&height=1200"
+                alt="Doug and Laura Watts at Flaming Gorge"
+                className="w-full object-cover"
+                style={{ display: 'block', aspectRatio: '4/3', objectPosition: 'center 30%', border: '1px solid var(--color-border)' }}
+                loading="lazy"
+              />
+              {/* Small: shop panorama — overlaps bottom-left */}
+              <div style={{
+                position: 'absolute',
+                bottom: 0,
+                left: '24px',
+                width: '58%',
+                border: '3px solid var(--color-bg)',
+                outline: '1px solid var(--color-border)',
+                boxShadow: '0 6px 24px rgba(0,0,0,0.18)',
+                zIndex: 2,
+              }}>
                 <img
                   src="https://wildcountry307.com/wp-content/uploads/2025/10/Screenshot-2025-10-25-090320-1024x342.png"
-                  alt="Wild Country Taxidermy shop" className="w-full object-cover"
-                  style={{ aspectRatio: '16/6', display: 'block' }} loading="lazy" />
+                  alt="Wild Country Taxidermy shop"
+                  className="w-full object-cover"
+                  style={{ display: 'block', aspectRatio: '16/7' }}
+                  loading="lazy"
+                />
               </div>
             </div>
 
