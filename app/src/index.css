@@ -233,29 +233,32 @@
   .gallery-card:hover img { transform: scale(1.05); }
   .gallery-card .hover-overlay {
     position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(12, 11, 9, 0.88) 0%, rgba(12, 11, 9, 0.0) 100%);
-    transform: translateY(40px);
-    opacity: 0;
-    transition: transform 220ms ease, opacity 220ms ease;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 72px;
+    background: linear-gradient(to top, rgba(10,9,7,0.80) 0%, transparent 100%);
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    padding: 16px;
+    padding: 11px 14px;
+    pointer-events: none;
   }
-  .gallery-card:hover .hover-overlay { transform: translateY(0); opacity: 1; }
   .gallery-card .hover-overlay .species-name {
     font-family: var(--font-heading);
-    font-size: 1rem;
+    font-size: 0.92rem;
     font-weight: 700;
-    color: var(--color-on-dark);
+    color: #fff;
     text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
   }
   .gallery-card .hover-overlay .mount-type {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--color-on-dark-muted);
+    font-size: 0.66rem;
+    color: rgba(237,232,220,0.72);
     margin-top: 2px;
+    letter-spacing: 0.06em;
   }
 
   /* Gallery card on dark bg — no border */
