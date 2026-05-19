@@ -4,14 +4,14 @@ import ReviewsSection from '../sections/ReviewsSection'
 import ContactSection from '../sections/ContactSection'
 
 // top-left large | top-right B | top-right C | bottom 4
-const galleryMain   = { src: 'https://wildcountry307.com/wp-content/uploads/2025/03/20250220_103007-scaled-e1741364551797-1024x669.jpg', alt: 'Mountain lion life-size habitat mount', species: 'Mountain Lion', type: 'Life-Size Habitat' }
+const galleryMain   = { src: 'https://wildcountry307.com/wp-content/uploads/2024/01/20231229_152540-1-910x1024.jpg', alt: 'Bull elk shoulder mount', species: 'Bull Elk', type: 'Shoulder Mount' }
 const galleryTopR1  = { src: 'https://wildcountry307.com/wp-content/uploads/2025/08/Screenshot_20250730_000812_Gallery-e1754485585917-1024x675.jpg', alt: 'Award-winning fish habitat — 1st place Wyoming', species: 'Fish Habitat', type: '1st Place — Wyoming Show' }
-const galleryTopR2  = { src: 'https://wildcountry307.com/wp-content/uploads/2024/01/20231229_152540-1-910x1024.jpg', alt: 'Bull elk shoulder mount', species: 'Bull Elk', type: 'Shoulder Mount' }
+const galleryTopR2  = { src: 'https://wildcountry307.com/wp-content/uploads/2024/01/20231227_154537-1-768x1024.jpg', alt: 'Elk three-quarter mount', species: 'Elk', type: 'Three-Quarter Mount' }
 const galleryBottom = [
   { src: 'https://wildcountry307.com/wp-content/uploads/2024/01/Resized_20231212_161108-1-768x1024.jpeg', alt: 'Moose European mount', species: 'Moose', type: 'European Mount' },
   { src: 'https://wildcountry307.com/wp-content/uploads/2025/03/Screenshot_20250218_141333_Gallery-731x1024.jpg', alt: 'Mountain lion shoulder mount', species: 'Mountain Lion', type: 'Shoulder Mount' },
   { src: 'https://wildcountry307.com/wp-content/uploads/2025/03/20250227_150526-790x1024.jpg', alt: 'Kokanee salmon driftwood display', species: 'Kokanee Salmon', type: 'Driftwood Display' },
-  { src: 'https://wildcountry307.com/wp-content/uploads/2024/04/20240324_154741-854x1024.jpg', alt: 'Caribou habitat mount', species: 'Caribou', type: 'Habitat Mount' },
+  { src: 'https://wildcountry307.com/wp-content/uploads/2025/03/20250116_124355-1024x732.jpg', alt: 'Kokanee salmon on antler display', species: 'Kokanee Salmon', type: 'Antler Mount' },
 ]
 
 const services = [
