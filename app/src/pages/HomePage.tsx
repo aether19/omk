@@ -205,7 +205,7 @@ export default function HomePage() {
                   onMouseLeave={e => { (e.currentTarget as HTMLImageElement).style.transform = 'scale(1)'; (e.currentTarget as HTMLImageElement).style.opacity = '0.5' }}
                 />
                 <div className="absolute inset-0 flex flex-col justify-end p-6 pointer-events-none"
-                  style={{ background: 'linear-gradient(to top, rgba(10,9,7,0.95) 0%, rgba(10,9,7,0.2) 55%, transparent 100%)' }}>
+                  style={{ background: 'linear-gradient(to top, rgba(10,9,7,0.72) 0%, rgba(10,9,7,0.12) 52%, transparent 100%)' }}>
                   <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.1rem', fontWeight: 700, color: 'var(--color-on-dark)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                     {svc.name}
                   </h3>
