@@ -163,9 +163,6 @@ export default function HomePage() {
             </div>
           </div>
         </div>
-        <div className="section-divider">
-          <span className="line" /><span className="diamond" /><span className="line" />
-        </div>
       </section>
 
       {/* ── SERVICES PREVIEW — dark ──────────────────────────── */}

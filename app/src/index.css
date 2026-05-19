@@ -150,37 +150,6 @@
     line-height: 1.05;
   }
 
-  /* Section divider (gold diamond rule) */
-  .section-divider {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    margin: 0 auto;
-    max-width: 200px;
-    padding: 48px 0;
-  }
-  .section-divider .line {
-    flex: 1;
-    height: 1px;
-    background: var(--color-gold);
-    opacity: 0.5;
-  }
-  .section-divider .diamond {
-    width: 6px;
-    height: 6px;
-    background: var(--color-gold);
-    transform: rotate(45deg);
-    flex-shrink: 0;
-  }
-  .section-divider-dark .line {
-    background: var(--color-gold);
-    opacity: 0.35;
-  }
-  .section-divider-dark .diamond {
-    background: var(--color-gold);
-  }
-
   /* Focus ring */
   *:focus-visible {
     outline: 2px solid var(--color-green);
