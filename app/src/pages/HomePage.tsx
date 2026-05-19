@@ -14,11 +14,11 @@ const galleryBottom = [
   { src: 'https://wildcountry307.com/wp-content/uploads/2025/03/20250116_124355-1024x732.jpg', alt: 'Kokanee salmon on antler display', species: 'Kokanee Salmon', type: 'Antler Mount' },
 ]
 
-const services = [
+const services: { name: string; img: string; desc: string; pos: string; fit?: 'cover' | 'contain' }[] = [
   { name: 'Shoulder Mounts', img: 'https://wildcountry307.com/wp-content/uploads/2024/01/20231229_152540-1-910x1024.jpg', desc: 'Deer, elk, antelope, bighorn and more.', pos: 'center 20%' },
   { name: 'Life-Size Mounts', img: 'https://wildcountry307.com/wp-content/uploads/2025/03/20250220_103007-scaled-e1741364551797-1024x669.jpg', desc: 'Full-body habitat displays, built to tell the whole story.', pos: 'center center' },
   { name: 'Fish & Replicas', img: 'https://wildcountry307.com/wp-content/uploads/2025/08/Screenshot_20250730_000812_Gallery-e1754485585917-1024x675.jpg', desc: 'Skin-on and replica mounts. Competition quality.', pos: 'center center' },
-  { name: 'European Mounts', img: 'https://wildcountry307.com/wp-content/uploads/2024/01/Resized_20231212_161108-1-768x1024.jpeg', desc: 'Skull and antler — clean, bold, timeless.', pos: 'center 35%' },
+  { name: 'European Mounts', img: 'https://cdn.builder.io/api/v1/image/assets%2F256e4933475b4e70b4bdbc906fdb0009%2F2be04a27af4f4ba19bb082f95f8f97a6?format=webp&width=800&height=1200', desc: 'Skull and antler — clean, bold, timeless.', pos: 'center center', fit: 'contain' },
   { name: 'Habitat Displays', img: 'https://wildcountry307.com/wp-content/uploads/2025/03/20250104_174211-scaled.jpg', desc: 'Custom driftwood, rock, and natural habitat builds.', pos: 'center center' },
   { name: 'Birds & Small Game', img: 'https://cdn.builder.io/api/v1/image/assets%2F256e4933475b4e70b4bdbc906fdb0009%2Fb4bc977737f24ebfa7b933a4cac19b6c?format=webp&width=800&height=1200', desc: 'Upland game, waterfowl, turkey, and small game mounts.', pos: 'center center' },
 ]
@@ -205,8 +205,8 @@ export default function HomePage() {
               <div key={i} className="group relative overflow-hidden cursor-pointer"
                 style={{ backgroundColor: 'var(--color-dark-surface)', aspectRatio: '4/3' }}>
                 <img src={svc.img} alt={`${svc.name} — Wild Country Taxidermy`} loading="lazy"
-                  className="w-full h-full object-cover"
-                  style={{ opacity: 0.5, transition: 'transform 500ms ease, opacity 400ms ease', objectPosition: svc.pos ?? 'center center' }}
+                  className="w-full h-full"
+                  style={{ opacity: 0.5, transition: 'transform 500ms ease, opacity 400ms ease', objectPosition: svc.pos ?? 'center center', objectFit: svc.fit ?? 'cover' }}
                   onMouseEnter={e => { (e.currentTarget as HTMLImageElement).style.transform = 'scale(1.06)'; (e.currentTarget as HTMLImageElement).style.opacity = '0.32' }}
                   onMouseLeave={e => { (e.currentTarget as HTMLImageElement).style.transform = 'scale(1)'; (e.currentTarget as HTMLImageElement).style.opacity = '0.5' }}
                 />
