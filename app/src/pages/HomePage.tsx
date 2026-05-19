@@ -127,22 +127,14 @@ export default function HomePage() {
         <div className="max-w-[1280px] mx-auto px-6 pt-14 md:pt-16 pb-28 md:pb-32">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
-            {/* Images — both fully visible, stacked */}
-            <div className="order-2 lg:order-1" style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
-              {/* Doug & Laura at Flaming Gorge */}
-              <img
-                src="https://cdn.builder.io/api/v1/image/assets%2F256e4933475b4e70b4bdbc906fdb0009%2F60536a2085eb440d944b1b92e12aa947?format=webp&width=800&height=1200"
-                alt="Doug and Laura Watts at Flaming Gorge"
-                className="w-full object-cover"
-                style={{ display: 'block', aspectRatio: '4/3', border: '1px solid var(--color-border)' }}
-                loading="lazy" />
-              {/* Mount work in progress */}
-              <img
-                src="https://wildcountry307.com/wp-content/uploads/2025/03/20250306_102239-scaled.jpg"
-                alt="Taxidermy work in progress — Wild Country shop"
-                className="w-full object-cover"
-                style={{ display: 'block', aspectRatio: '16/7', border: '1px solid var(--color-border)', objectPosition: 'center 40%' }}
-                loading="lazy" />
+            {/* Image */}
+            <div className="relative order-2 lg:order-1">
+              <div style={{ border: '2px solid var(--color-border)', padding: '5px' }}>
+                <img
+                  src="https://wildcountry307.com/wp-content/uploads/2025/10/Screenshot-2025-10-25-090320-1024x342.png"
+                  alt="Wild Country Taxidermy shop" className="w-full object-cover"
+                  style={{ aspectRatio: '16/6', display: 'block' }} loading="lazy" />
+              </div>
             </div>
 
             {/* Text */}
