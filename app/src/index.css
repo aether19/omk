@@ -4,20 +4,31 @@
 
 @layer base {
   :root {
-    /* Wild Country Taxidermy Color Palette */
-    --color-bg: #F2EBD9;
-    --color-surface: #E8DFC8;
-    --color-surface-2: #DDD0B5;
-    --color-green: #2C4A1E;
-    --color-green-dark: #1A2E12;
-    --color-leather: #7A3B10;
-    --color-gold: #B8862A;
-    --color-text: #1A1208;
-    --color-text-muted: #6B5840;
-    --color-border: #C8B898;
-    --color-nav-text: #F2EBD9;
+    /* Wild Country Taxidermy — Dark Ember Palette */
+    --color-bg: #F5F0E8;
+    --color-surface: #EBE3D2;
+    --color-surface-2: #DFD6C2;
+
+    /* Primary accent: copper-amber (replaces forest green) */
+    --color-green: #B86C15;
+    --color-green-dark: #0C0B09;
+
+    --color-leather: #8C3E12;
+    --color-gold: #D4921C;
+    --color-text: #1C1510;
+    --color-text-muted: #6E5C44;
+    --color-border: #CAB898;
+    --color-nav-text: #EDE8DC;
     --color-success: #3A6B2A;
     --color-error: #8B1A1A;
+
+    /* Dark section utilities */
+    --color-dark: #0C0B09;
+    --color-dark-surface: #181410;
+    --color-dark-surface-2: #221E18;
+    --color-dark-border: #2E2820;
+    --color-on-dark: #EDE8DC;
+    --color-on-dark-muted: #8A7860;
 
     /* Font families */
     --font-hero: 'Playfair Display', Georgia, serif;
@@ -26,25 +37,25 @@
     --font-mono: 'DM Mono', 'Courier New', monospace;
 
     /* shadcn overrides */
-    --background: 43 33% 90%;
-    --foreground: 30 40% 7%;
-    --card: 43 28% 85%;
-    --card-foreground: 30 40% 7%;
-    --popover: 43 33% 90%;
-    --popover-foreground: 30 40% 7%;
-    --primary: 100 43% 20%;
-    --primary-foreground: 43 33% 90%;
-    --secondary: 40 25% 80%;
-    --secondary-foreground: 30 40% 7%;
-    --muted: 40 25% 80%;
-    --muted-foreground: 28 23% 34%;
-    --accent: 38 64% 44%;
-    --accent-foreground: 43 33% 90%;
+    --background: 38 43% 92%;
+    --foreground: 30 40% 9%;
+    --card: 38 35% 87%;
+    --card-foreground: 30 40% 9%;
+    --popover: 38 43% 92%;
+    --popover-foreground: 30 40% 9%;
+    --primary: 28 80% 39%;
+    --primary-foreground: 38 43% 92%;
+    --secondary: 38 25% 80%;
+    --secondary-foreground: 30 40% 9%;
+    --muted: 38 25% 80%;
+    --muted-foreground: 28 23% 36%;
+    --accent: 32 74% 46%;
+    --accent-foreground: 38 43% 92%;
     --destructive: 0 68% 32%;
-    --destructive-foreground: 43 33% 90%;
-    --border: 36 22% 69%;
-    --input: 36 22% 69%;
-    --ring: 100 43% 20%;
+    --destructive-foreground: 38 43% 92%;
+    --border: 34 22% 68%;
+    --input: 34 22% 68%;
+    --ring: 28 80% 39%;
     --radius: 0px;
   }
 
@@ -69,7 +80,7 @@
     inset: 0;
     pointer-events: none;
     z-index: 9999;
-    opacity: 0.032;
+    opacity: 0.028;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
     background-size: 256px 256px;
   }
@@ -82,8 +93,8 @@
     top: -100%;
     left: 50%;
     transform: translateX(-50%);
-    background: var(--color-green-dark);
-    color: var(--color-nav-text);
+    background: var(--color-dark);
+    color: var(--color-on-dark);
     padding: 8px 16px;
     z-index: 10000;
     font-family: var(--font-mono);
@@ -92,10 +103,7 @@
     text-decoration: none;
     transition: top 0.2s;
   }
-
-  .skip-link:focus {
-    top: 8px;
-  }
+  .skip-link:focus { top: 8px; }
 
   /* Section eyebrow label */
   .section-eyebrow {
@@ -106,6 +114,14 @@
     text-transform: uppercase;
     color: var(--color-text-muted);
   }
+  .section-eyebrow-dark {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-on-dark-muted);
+  }
 
   /* Section heading */
   .section-heading {
@@ -114,6 +130,14 @@
     font-weight: 700;
     text-transform: uppercase;
     color: var(--color-text);
+    line-height: 1.1;
+  }
+  .section-heading-dark {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--color-on-dark);
     line-height: 1.1;
   }
 
@@ -136,20 +160,25 @@
     max-width: 200px;
     padding: 48px 0;
   }
-
   .section-divider .line {
     flex: 1;
     height: 1px;
     background: var(--color-gold);
     opacity: 0.5;
   }
-
   .section-divider .diamond {
     width: 6px;
     height: 6px;
     background: var(--color-gold);
     transform: rotate(45deg);
     flex-shrink: 0;
+  }
+  .section-divider-dark .line {
+    background: var(--color-gold);
+    opacity: 0.35;
+  }
+  .section-divider-dark .diamond {
+    background: var(--color-gold);
   }
 
   /* Focus ring */
@@ -158,14 +187,22 @@
     outline-offset: 2px;
   }
 
-  /* Form focus state with green halo */
+  /* Form states */
   .form-input:focus,
   .form-select:focus,
   .form-textarea:focus {
     border-color: var(--color-green);
     outline: none;
-    box-shadow: 0 0 0 3px rgba(44, 74, 30, 0.12);
+    box-shadow: 0 0 0 3px rgba(184, 108, 21, 0.15);
     background: var(--color-bg);
+  }
+  .form-input-dark:focus,
+  .form-select-dark:focus,
+  .form-textarea-dark:focus {
+    border-color: var(--color-gold);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(212, 146, 28, 0.15);
+    background: var(--color-dark-surface);
   }
 
   /* Scroll reveal base */
@@ -174,7 +211,6 @@
     transform: translateY(18px);
     transition: opacity 380ms ease-out, transform 380ms ease-out;
   }
-
   [data-reveal].revealed {
     opacity: 1;
     transform: translateY(0);
@@ -193,37 +229,32 @@
     letter-spacing: 0.08em;
     padding: 14px 32px;
     border-radius: 999px;
-    border: 1px solid rgba(184, 134, 42, 0.3);
-    box-shadow: 0 4px 24px rgba(26, 18, 8, 0.25);
+    border: 1px solid rgba(212, 146, 28, 0.3);
+    box-shadow: 0 4px 24px rgba(12, 11, 9, 0.35);
     white-space: nowrap;
     z-index: 100;
     text-decoration: none;
     display: none;
   }
 
-  /* Gallery card hover overlay */
+  /* Gallery card */
   .gallery-card {
     position: relative;
     overflow: hidden;
     border: 1px solid var(--color-border);
     cursor: pointer;
   }
-
   .gallery-card img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 200ms ease;
+    transition: transform 220ms ease;
   }
-
-  .gallery-card:hover img {
-    transform: scale(1.04);
-  }
-
+  .gallery-card:hover img { transform: scale(1.05); }
   .gallery-card .hover-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(26, 18, 8, 0.82) 0%, rgba(26, 18, 8, 0.0) 100%);
+    background: linear-gradient(to top, rgba(12, 11, 9, 0.88) 0%, rgba(12, 11, 9, 0.0) 100%);
     transform: translateY(40px);
     opacity: 0;
     transition: transform 220ms ease, opacity 220ms ease;
@@ -232,25 +263,24 @@
     justify-content: flex-end;
     padding: 16px;
   }
-
-  .gallery-card:hover .hover-overlay {
-    transform: translateY(0);
-    opacity: 1;
-  }
-
+  .gallery-card:hover .hover-overlay { transform: translateY(0); opacity: 1; }
   .gallery-card .hover-overlay .species-name {
     font-family: var(--font-heading);
     font-size: 1rem;
     font-weight: 700;
-    color: var(--color-nav-text);
+    color: var(--color-on-dark);
     text-transform: uppercase;
   }
-
   .gallery-card .hover-overlay .mount-type {
     font-family: var(--font-mono);
     font-size: 0.72rem;
-    color: var(--color-text-muted);
+    color: var(--color-on-dark-muted);
     margin-top: 2px;
+  }
+
+  /* Gallery card on dark bg — no border */
+  .gallery-card-dark {
+    border-color: transparent;
   }
 
   /* Award badge */
@@ -266,6 +296,67 @@
     letter-spacing: 0.06em;
     z-index: 2;
   }
+
+  /* Page hero for inner pages */
+  .page-hero {
+    padding-top: 100px;
+    padding-bottom: 64px;
+    background-color: var(--color-dark);
+  }
+
+  /* Gold CTA button */
+  .btn-gold {
+    display: inline-block;
+    background-color: var(--color-gold);
+    color: #fff;
+    font-family: var(--font-heading);
+    font-size: 0.88rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 14px 36px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .btn-gold:hover { opacity: 0.88; }
+
+  /* Copper CTA button */
+  .btn-copper {
+    display: inline-block;
+    background-color: var(--color-green);
+    color: var(--color-on-dark);
+    font-family: var(--font-heading);
+    font-size: 0.88rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 14px 36px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .btn-copper:hover { opacity: 0.88; }
+
+  /* Outline button on dark */
+  .btn-outline-dark {
+    display: inline-block;
+    background-color: transparent;
+    color: var(--color-on-dark);
+    font-family: var(--font-heading);
+    font-size: 0.88rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 12px 34px;
+    text-decoration: none;
+    border: 2px solid var(--color-on-dark-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-outline-dark:hover {
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+  }
 }
 
 @layer base {
@@ -275,14 +366,8 @@
       transform: none;
       transition: none;
     }
-
-    html {
-      scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
@@ -291,7 +376,5 @@
 }
 
 @media (max-width: 767px) {
-  .mobile-cta {
-    display: block;
-  }
+  .mobile-cta { display: block; }
 }
