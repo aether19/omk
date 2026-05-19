@@ -70,13 +70,6 @@ export default function GallerySection() {
         </div>
       </div>
 
-      {/* Section divider */}
-      <div className="section-divider" aria-hidden="true">
-        <span className="line" />
-        <span className="diamond" />
-        <span className="line" />
-      </div>
-
       {/* Filter tabs */}
       <div className="max-w-[1200px] mx-auto px-6">
         <div
@@ -133,13 +126,6 @@ export default function GallerySection() {
             </div>
           ))}
         </div>
-      </div>
-
-      {/* Section divider */}
-      <div className="section-divider" aria-hidden="true">
-        <span className="line" />
-        <span className="diamond" />
-        <span className="line" />
       </div>
 
       {/* Lightbox */}

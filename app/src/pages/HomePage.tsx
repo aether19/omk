@@ -3,7 +3,6 @@ import { useScrollReveal } from '../hooks/useScrollReveal'
 import HeroSection from '../sections/HeroSection'
 import ReviewsSection from '../sections/ReviewsSection'
 import ContactSection from '../sections/ContactSection'
-import FieldDressingSection from '../sections/FieldDressingSection'
 
 // top-left large | top-right B | top-right C | bottom 4
 const galleryMain   = { src: 'https://wildcountry307.com/wp-content/uploads/2025/03/20250220_103007-scaled-e1741364551797-1024x669.jpg', alt: 'Mountain lion life-size habitat mount', species: 'Mountain Lion', type: 'Life-Size Habitat' }
@@ -125,13 +124,6 @@ export default function HomePage() {
             ))}
           </div>
         </div>
-
-        {/* divider */}
-        <div className="flex items-center justify-center gap-3 py-14">
-          <span style={{ flex: 1, maxWidth: '80px', height: '1px', background: 'var(--color-gold)', opacity: 0.25 }} />
-          <span style={{ width: '5px', height: '5px', background: 'var(--color-gold)', transform: 'rotate(45deg)', opacity: 0.45 }} />
-          <span style={{ flex: 1, maxWidth: '80px', height: '1px', background: 'var(--color-gold)', opacity: 0.25 }} />
-        </div>
       </section>
 
       {/* ── ABOUT TEASER — light ─────────────────────────────── */}
@@ -212,12 +204,6 @@ export default function HomePage() {
             ))}
           </div>
         </div>
-
-        <div className="flex items-center justify-center gap-3 py-14">
-          <span style={{ flex: 1, maxWidth: '80px', height: '1px', background: 'var(--color-gold)', opacity: 0.25 }} />
-          <span style={{ width: '5px', height: '5px', background: 'var(--color-gold)', transform: 'rotate(45deg)', opacity: 0.45 }} />
-          <span style={{ flex: 1, maxWidth: '80px', height: '1px', background: 'var(--color-gold)', opacity: 0.25 }} />
-        </div>
       </section>
 
       {/* ── REVIEWS — dark ───────────────────────────────────── */}
@@ -234,8 +220,8 @@ export default function HomePage() {
             {/* Left image */}
             <div data-reveal>
               <img
-                src="https://wildcountry307.com/wp-content/uploads/2025/03/20250306_102239-473x1024.jpg"
-                alt="Mount in progress — craftsmanship in the shop"
+                src="https://wildcountry307.com/wp-content/uploads/2025/03/20250220_103007-scaled-e1741364551797-1024x669.jpg"
+                alt="Mountain lion life-size habitat mount — Wild Country Taxidermy"
                 className="w-full object-cover"
                 style={{ maxHeight: '520px', border: '1px solid var(--color-border)' }}
                 loading="lazy"
@@ -272,9 +258,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      {/* ── FIELD DRESSING CTA ───────────────────────────────── */}
-      <FieldDressingSection />
     </>
   )
 }

@@ -129,12 +129,6 @@ export default function ContactSection() {
           </div>
         </div>
       </div>
-
-      <div className="flex items-center justify-center gap-3 py-12" aria-hidden="true">
-        <span style={{ flex: 1, maxWidth: '80px', height: '1px', background: 'var(--color-gold)', opacity: 0.25 }} />
-        <span style={{ width: '5px', height: '5px', background: 'var(--color-gold)', transform: 'rotate(45deg)', opacity: 0.4 }} />
-        <span style={{ flex: 1, maxWidth: '80px', height: '1px', background: 'var(--color-gold)', opacity: 0.25 }} />
-      </div>
     </section>
   )
 }

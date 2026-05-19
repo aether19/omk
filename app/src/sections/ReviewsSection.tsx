@@ -25,9 +25,6 @@ const reviews = [
 export default function ReviewsSection() {
   return (
     <section data-scroll-reveal style={{ backgroundColor: 'var(--color-dark)' }}>
-      {/* Top rule */}
-      <div style={{ height: '1px', background: 'linear-gradient(to right, transparent, var(--color-gold), transparent)', opacity: 0.3 }} />
-
       <div className="max-w-[1280px] mx-auto px-6 py-20 md:py-28">
 
         {/* Header */}
@@ -131,8 +128,6 @@ export default function ReviewsSection() {
           ))}
         </div>
       </div>
-
-      <div style={{ height: '1px', background: 'linear-gradient(to right, transparent, var(--color-gold), transparent)', opacity: 0.2 }} />
     </section>
   )
 }

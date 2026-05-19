@@ -1,6 +1,5 @@
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import ProcessSection from '../sections/ProcessSection'
-import FieldDressingSection from '../sections/FieldDressingSection'
 import { Link } from 'react-router'
 
 export default function ProcessPage() {
@@ -17,7 +16,6 @@ export default function ProcessPage() {
         </div>
       </div>
       <ProcessSection />
-      <FieldDressingSection />
       <section style={{ backgroundColor: 'var(--color-bg)', padding: '64px 24px', textAlign: 'center' }}>
         <p style={{ fontFamily: 'var(--font-body)', color: 'var(--color-text-muted)', marginBottom: '24px', fontSize: '1rem' }}>
           Questions about your specific animal? Give us a call or send a message.

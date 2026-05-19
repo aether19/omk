@@ -88,21 +88,6 @@ export default function HeroSection() {
           </button>
         </div>
       </div>
-
-      {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2" style={{ zIndex: 2 }}>
-        <span style={{
-          fontFamily: 'var(--font-mono)',
-          fontSize: '0.56rem',
-          letterSpacing: '0.18em',
-          color: 'rgba(237,232,220,0.28)',
-          textTransform: 'uppercase',
-        }}>scroll</span>
-        <div style={{
-          width: '1px', height: '40px',
-          background: 'linear-gradient(to bottom, rgba(212,146,28,0.6), transparent)',
-        }} />
-      </div>
     </section>
   )
 }

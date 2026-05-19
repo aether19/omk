@@ -47,10 +47,6 @@ export default function ProcessSection() {
           ))}
         </div>
       </div>
-
-      <div className="section-divider" aria-hidden="true">
-        <span className="line" /><span className="diamond" /><span className="line" />
-      </div>
     </section>
   )
 }
