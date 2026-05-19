@@ -127,21 +127,34 @@ export default function HomePage() {
         <div className="max-w-[1280px] mx-auto px-6 pt-14 md:pt-16 pb-28 md:pb-32">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
-            {/* Image collage */}
-            <div className="relative order-2 lg:order-1" style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-              {/* Main — Doug & Laura at Flaming Gorge */}
-              <div style={{ border: '2px solid var(--color-border)', padding: '5px' }}>
+            {/* Image overlap — Flaming Gorge + shop detail */}
+            <div className="relative order-2 lg:order-1" style={{ paddingBottom: '72px', paddingRight: '40px' }}>
+              {/* Large: Doug & Laura at Flaming Gorge */}
+              <div style={{ border: '2px solid var(--color-border)', padding: '5px', position: 'relative', zIndex: 1 }}>
                 <img
                   src="https://cdn.builder.io/api/v1/image/assets%2F256e4933475b4e70b4bdbc906fdb0009%2F60536a2085eb440d944b1b92e12aa947?format=webp&width=800&height=1200"
-                  alt="Doug and Laura Watts at Flaming Gorge" className="w-full object-cover"
-                  style={{ aspectRatio: '4/3', display: 'block', objectPosition: 'center 30%' }} loading="lazy" />
+                  alt="Doug and Laura Watts at Flaming Gorge"
+                  className="w-full object-cover"
+                  style={{ aspectRatio: '4/3', display: 'block', objectPosition: 'center 35%' }}
+                  loading="lazy" />
               </div>
-              {/* Secondary — shop panorama */}
-              <div style={{ border: '2px solid var(--color-border)', padding: '5px' }}>
+              {/* Small overlap: taxidermy work in progress */}
+              <div style={{
+                position: 'absolute',
+                bottom: 0,
+                right: 0,
+                width: '52%',
+                zIndex: 2,
+                border: '3px solid var(--color-bg)',
+                boxShadow: '0 8px 32px rgba(0,0,0,0.22)',
+                outline: '1px solid var(--color-border)',
+              }}>
                 <img
-                  src="https://wildcountry307.com/wp-content/uploads/2025/10/Screenshot-2025-10-25-090320-1024x342.png"
-                  alt="Wild Country Taxidermy shop" className="w-full object-cover"
-                  style={{ aspectRatio: '16/5', display: 'block' }} loading="lazy" />
+                  src="https://wildcountry307.com/wp-content/uploads/2025/03/20250306_102239-scaled.jpg"
+                  alt="Taxidermy work in progress — Wild Country shop"
+                  className="w-full object-cover"
+                  style={{ aspectRatio: '3/4', display: 'block', objectPosition: 'center top' }}
+                  loading="lazy" />
               </div>
             </div>
 
