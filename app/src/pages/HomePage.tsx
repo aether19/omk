@@ -19,7 +19,7 @@ const services = [
   { name: 'Life-Size Mounts', img: 'https://wildcountry307.com/wp-content/uploads/2025/03/20250220_103007-scaled-e1741364551797-1024x669.jpg', desc: 'Full-body habitat displays, built to tell the whole story.' },
   { name: 'Fish & Replicas', img: 'https://wildcountry307.com/wp-content/uploads/2025/08/Screenshot_20250730_000812_Gallery-e1754485585917-1024x675.jpg', desc: 'Skin-on and replica mounts. Competition quality.' },
   { name: 'European Mounts', img: 'https://wildcountry307.com/wp-content/uploads/2024/01/Resized_20231212_161108-1-768x1024.jpeg', desc: 'Skull and antler — clean, bold, timeless.' },
-  { name: 'Habitat Displays', img: 'https://wildcountry307.com/wp-content/uploads/2025/08/Screenshot_20250730_000710_Gallery-1024x675.jpg', desc: 'Custom driftwood, rock, and natural habitat builds.' },
+  { name: 'Habitat Displays', img: 'https://wildcountry307.com/wp-content/uploads/2025/03/20250104_174211-scaled.jpg', desc: 'Custom driftwood, rock, and natural habitat builds.' },
   { name: 'Birds & Small Game', img: 'https://cdn.builder.io/api/v1/image/assets%2F256e4933475b4e70b4bdbc906fdb0009%2Fb4bc977737f24ebfa7b933a4cac19b6c?format=webp&width=800&height=1200', desc: 'Upland game, waterfowl, turkey, and small game mounts.' },
 ]
 
@@ -128,14 +128,21 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
             {/* Image collage */}
-            <div className="relative order-2 lg:order-1">
+            <div className="relative order-2 lg:order-1" style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+              {/* Main — Doug & Laura at Flaming Gorge */}
+              <div style={{ border: '2px solid var(--color-border)', padding: '5px' }}>
+                <img
+                  src="https://cdn.builder.io/api/v1/image/assets%2F256e4933475b4e70b4bdbc906fdb0009%2F60536a2085eb440d944b1b92e12aa947?format=webp&width=800&height=1200"
+                  alt="Doug and Laura Watts at Flaming Gorge" className="w-full object-cover"
+                  style={{ aspectRatio: '4/3', display: 'block', objectPosition: 'center 30%' }} loading="lazy" />
+              </div>
+              {/* Secondary — shop panorama */}
               <div style={{ border: '2px solid var(--color-border)', padding: '5px' }}>
                 <img
                   src="https://wildcountry307.com/wp-content/uploads/2025/10/Screenshot-2025-10-25-090320-1024x342.png"
                   alt="Wild Country Taxidermy shop" className="w-full object-cover"
-                  style={{ aspectRatio: '16/6', display: 'block' }} loading="lazy" />
+                  style={{ aspectRatio: '16/5', display: 'block' }} loading="lazy" />
               </div>
-
             </div>
 
             {/* Text */}
