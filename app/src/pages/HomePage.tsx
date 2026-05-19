@@ -1,5 +1,4 @@
 import { Link } from 'react-router'
-import { useScrollReveal } from '../hooks/useScrollReveal'
 import HeroSection from '../sections/HeroSection'
 import ReviewsSection from '../sections/ReviewsSection'
 import ContactSection from '../sections/ContactSection'
@@ -32,8 +31,6 @@ const whyUs = [
 ]
 
 export default function HomePage() {
-  useScrollReveal(0.10)
-
   return (
     <>
       <HeroSection />

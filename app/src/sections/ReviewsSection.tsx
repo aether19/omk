@@ -24,7 +24,7 @@ const reviews = [
 
 export default function ReviewsSection() {
   return (
-    <section style={{ backgroundColor: 'var(--color-dark)' }}>
+    <section style={{ backgroundColor: 'var(--color-dark)', display: 'block', width: '100%' }}>
       <div className="max-w-[1280px] mx-auto px-6 py-20 md:py-28">
 
         {/* Header */}
