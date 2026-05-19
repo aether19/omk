@@ -21,14 +21,14 @@ const steps = [
 
 export default function ProcessSection() {
   return (
-    <section id="process" data-scroll-reveal style={{ backgroundColor: 'var(--color-surface-2)' }}>
+    <section id="process" style={{ backgroundColor: 'var(--color-surface-2)' }}>
       <div className="max-w-[1280px] mx-auto px-6 py-20 md:py-24">
-        <p data-reveal className="section-eyebrow">PROCESS</p>
-        <h2 data-reveal className="section-heading mt-2">How It Works</h2>
+        <p className="section-eyebrow">PROCESS</p>
+        <h2 className="section-heading mt-2">How It Works</h2>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-8 mt-16">
           {steps.map((step, i) => (
-            <div key={i} data-reveal className="text-center lg:text-left">
+            <div key={i} className="text-center lg:text-left">
               <span style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: 700, color: 'var(--color-gold)', lineHeight: 1.1 }}>
                 {step.number}
               </span>

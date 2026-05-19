@@ -11,14 +11,14 @@ const services = [
 
 export default function ServicesSection() {
   return (
-    <section id="services" data-scroll-reveal style={{ backgroundColor: 'var(--color-bg)' }}>
+    <section id="services" style={{ backgroundColor: 'var(--color-bg)' }}>
       <div className="max-w-[1280px] mx-auto px-6 py-20 md:py-24">
-        <p data-reveal className="section-eyebrow">SERVICES</p>
-        <h2 data-reveal className="section-heading mt-2">What We Do</h2>
+        <p className="section-eyebrow">SERVICES</p>
+        <h2 className="section-heading mt-2">What We Do</h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-10">
           {services.map((service, i) => (
-            <div key={i} data-reveal className="group p-6 transition-all duration-200"
+            <div key={i} className="group p-6 transition-all duration-200"
               style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)' }}
               onMouseEnter={e => {
                 e.currentTarget.style.borderColor = 'var(--color-gold)'
@@ -44,7 +44,7 @@ export default function ServicesSection() {
           ))}
         </div>
 
-        <div data-reveal className="text-center mt-10">
+        <div className="text-center mt-10">
           <Link to="/contact" style={{ fontFamily: 'var(--font-heading)', fontSize: '0.9rem', color: 'var(--color-text)', borderBottom: '3px solid var(--color-gold)', padding: '8px 4px', textDecoration: 'none', display: 'inline-block' }}>
             Request a Quote
           </Link>

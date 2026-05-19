@@ -24,11 +24,11 @@ const reviews = [
 
 export default function ReviewsSection() {
   return (
-    <section data-scroll-reveal style={{ backgroundColor: 'var(--color-dark)' }}>
+    <section style={{ backgroundColor: 'var(--color-dark)' }}>
       <div className="max-w-[1280px] mx-auto px-6 py-20 md:py-28">
 
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-16 gap-4" data-reveal>
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-16 gap-4">
           <div>
             <p className="section-eyebrow-dark">CLIENT STORIES</p>
             <h2 className="section-heading-dark mt-2">What Hunters Say</h2>
@@ -50,7 +50,6 @@ export default function ReviewsSection() {
           {reviews.map((review, i) => (
             <div
               key={i}
-              data-reveal
               style={{
                 backgroundColor: 'var(--color-dark-surface)',
                 padding: '40px 32px',

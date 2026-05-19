@@ -25,16 +25,16 @@ export default function ContactSection() {
   }
 
   return (
-    <section id="contact" data-scroll-reveal style={{ backgroundColor: 'var(--color-dark)' }}>
+    <section id="contact" style={{ backgroundColor: 'var(--color-dark)' }}>
       <div className="max-w-[1280px] mx-auto px-6 py-20 md:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-14">
 
           {/* Left: Info */}
           <div>
-            <p data-reveal className="section-eyebrow-dark">FIND US</p>
-            <h2 data-reveal className="section-heading-dark mt-2">Let's Talk About Your Mount</h2>
+            <p className="section-eyebrow-dark">FIND US</p>
+            <h2 className="section-heading-dark mt-2">Let's Talk About Your Mount</h2>
 
-            <div data-reveal className="mt-8 space-y-4">
+            <div className="mt-8 space-y-4">
               {[
                 { icon: 'phone', text: '307-354-3355', href: 'tel:3073543355' },
                 { icon: 'mail', text: 'Info@wildcountry307.com', href: 'mailto:Info@wildcountry307.com' },
@@ -54,7 +54,7 @@ export default function ContactSection() {
               ))}
             </div>
 
-            <div data-reveal className="mt-8" style={{ border: '1px solid var(--color-dark-border)' }}>
+            <div className="mt-8" style={{ border: '1px solid var(--color-dark-border)' }}>
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3011.186025957553!2d-109.70929008464947!3d40.99930137930173!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x87500f7767597277%3A0x657473ba9ee3f5d1!2s3%20Willow%20Creek%20Cir%2C%20Green%20River%2C%20WY%2082935!5e0!3m2!1sen!2sus!4v1679059464395!5m2!1sen!2sus"
                 width="100%" height="260" style={{ border: 0, display: 'block', filter: 'grayscale(30%)' }}
@@ -64,7 +64,7 @@ export default function ContactSection() {
           </div>
 
           {/* Right: Form */}
-          <div data-reveal>
+          <div>
             {formState === 'success' ? (
               <div className="flex flex-col items-center justify-center h-full text-center py-20">
                 <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--color-gold)" strokeWidth="2">

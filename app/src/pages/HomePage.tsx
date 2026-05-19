@@ -58,7 +58,6 @@ export default function HomePage() {
 
           {/* Unified grid — no gap between rows, pixel-perfect 3fr/2fr split */}
           <div
-            data-reveal
             style={{
               display: 'grid',
               gridTemplateColumns: '3fr 2fr',
@@ -127,12 +126,12 @@ export default function HomePage() {
       </section>
 
       {/* ── ABOUT TEASER — light ─────────────────────────────── */}
-      <section data-scroll-reveal style={{ backgroundColor: 'var(--color-bg)' }}>
+      <section style={{ backgroundColor: 'var(--color-bg)' }}>
         <div className="max-w-[1280px] mx-auto px-6 py-20 md:py-24">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
             {/* Image collage */}
-            <div data-reveal className="relative order-2 lg:order-1">
+            <div className="relative order-2 lg:order-1">
               <div style={{ border: '2px solid var(--color-border)', padding: '5px' }}>
                 <img
                   src="https://wildcountry307.com/wp-content/uploads/2025/10/Screenshot-2025-10-25-090320-1024x342.png"
@@ -144,20 +143,20 @@ export default function HomePage() {
 
             {/* Text */}
             <div className="order-1 lg:order-2 lg:pl-4">
-              <p data-reveal className="section-eyebrow">OUR STORY</p>
-              <h2 data-reveal className="section-heading mt-2" style={{ lineHeight: 1.08 }}>
+              <p className="section-eyebrow">OUR STORY</p>
+              <h2 className="section-heading mt-2" style={{ lineHeight: 1.08 }}>
                 Hunters First.<br />
                 <span style={{ color: 'var(--color-green)' }}>Taxidermists</span> Always.
               </h2>
               <div className="mt-6 space-y-4" style={{ maxWidth: '500px' }}>
-                <p data-reveal style={{ fontFamily: 'var(--font-body)', color: 'var(--color-text)', lineHeight: 1.75 }}>
+                <p style={{ fontFamily: 'var(--font-body)', color: 'var(--color-text)', lineHeight: 1.75 }}>
                   Doug and Laura Watts built Wild Country Taxidermy because they knew what a hunter actually wants — something that tells the story of that hunt, not just a head on a wall.
                 </p>
-                <p data-reveal style={{ fontFamily: 'var(--font-body)', color: 'var(--color-text-muted)', lineHeight: 1.75 }}>
+                <p style={{ fontFamily: 'var(--font-body)', color: 'var(--color-text-muted)', lineHeight: 1.75 }}>
                   Both professionally trained. Every piece done in-house. Located near Flaming Gorge in Washam, Wyoming — right in the heart of the country they hunt.
                 </p>
               </div>
-              <div data-reveal style={{ marginTop: '32px' }}>
+              <div style={{ marginTop: '32px' }}>
                 <Link to="/about" className="btn-copper">Our Story</Link>
               </div>
             </div>
@@ -210,12 +209,12 @@ export default function HomePage() {
       <ContactSection />
 
       {/* ── WHY CHOOSE US — light ────────────────────────────── */}
-      <section data-scroll-reveal style={{ backgroundColor: 'var(--color-bg)' }}>
+      <section style={{ backgroundColor: 'var(--color-bg)' }}>
         <div className="max-w-[1280px] mx-auto px-6 py-20 md:py-24">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
             {/* Left image */}
-            <div data-reveal>
+            <div>
               <img
                 src="https://wildcountry307.com/wp-content/uploads/2025/03/20250220_103007-scaled-e1741364551797-1024x669.jpg"
                 alt="Mountain lion life-size habitat mount — Wild Country Taxidermy"
@@ -226,7 +225,7 @@ export default function HomePage() {
             </div>
 
             {/* Right: checklist + CTA */}
-            <div data-reveal>
+            <div>
               <p className="section-eyebrow">WHY WILD COUNTRY</p>
               <h2 className="section-heading mt-2" style={{ fontSize: 'clamp(1.7rem, 3vw, 2.5rem)' }}>
                 The Difference You'll See<br />in the Finished Mount
